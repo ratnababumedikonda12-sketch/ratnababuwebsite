@@ -548,7 +548,10 @@ async function askAI(){
         }
 
         answer.innerText = "MR AI: " + data.answer;
-        setTimeout(() => speakMRAnswer(), 300);
+        setTimeout(() => {
+            window.speechSynthesis.cancel();
+            speakMRAnswer();
+        }, 500);
     } catch(error) {
         console.error("MR AI Error:", error);
         answer.innerText = "MR AI: ప్రస్తుతం AI సర్వర్‌తో కనెక్షన్ రావడం లేదు. దయచేసి Backend ప్రారంభించండి.";
