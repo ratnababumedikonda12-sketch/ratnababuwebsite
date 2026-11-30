@@ -137,6 +137,7 @@ font-size:17px;
 font-weight:bold;
 }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
 <body>
@@ -187,6 +188,25 @@ font-weight:bold;
 <div class="card" id="mr-ai">
 <h2>🤖 MR AI Assistant</h2>
 <p>Ask me a question</p>
+<div id="mrAuthPanel" style="border:1px solid #999;padding:15px;border-radius:12px;margin:15px 0">
+<h3>🔐 MR AI Account</h3>
+<input id="mrEmail" type="email" placeholder="Email address">
+<input id="mrPassword" type="password" placeholder="Password">
+<br>
+<button onclick="mrSignUp()">Create Account</button>
+<button onclick="mrPasswordLogin()">Login</button>
+<hr>
+<button onclick="mrSendOTP()">Send OTP</button>
+<input id="mrOTP" type="text" placeholder="Enter OTP">
+<button onclick="mrVerifyOTP()">Verify OTP</button>
+<hr>
+<button onclick="mrForgotPassword()">Forgot Password</button>
+<input id="mrNewPassword" type="password" placeholder="New password">
+<button onclick="mrResetPassword()">Reset Password</button>
+<p id="mrAuthStatus">Please login to MR AI.</p>
+<button onclick="mrLogout()">Logout</button>
+</div>
+<div id="mrAIApp" style="display:none">
 <input type="text" id="question"
 placeholder="Type your question...">
 <button onclick="askAI()">Ask MR AI</button>
@@ -200,6 +220,7 @@ placeholder="Type your question...">
 
 <div id="answer">MR AI: Hello! Ask me something. 😊</div>
 <p id="voiceStatus">Voice assistant ready.</p>
+</div>
 </div>
 
 <!-- TIME -->
@@ -897,5 +918,6 @@ t.whatsapp;
 }
 
 </script>
+<script src="mr-auth.js"></script>
 </body>
 </html>
