@@ -196,7 +196,7 @@ font-weight:bold;
 <input type="text" id="question"
 placeholder="Type your question...">
 <button onclick="askAI()">Ask MR AI</button>
-<button onclick="clearMRMemory()">🆕 New Chat</button>
+<button onclick="newMRChat()">🆕 New Chat</button>
 <button onclick="clearMRMemory()">🗑️ Clear Memory</button>
 <div style="margin:15px 0">
 <button onclick="startMRVoice()">🎤 Speak</button>
@@ -553,6 +553,11 @@ async function askAI(){
         return;
     }
 
+    const nameMatch = question.match(/నా\s*పేరు\s+([^\s.,!?]+)/);
+    if (nameMatch) {
+        localStorage.setItem("mrAIPersistentMemory", "The user's name is " + nameMatch[1] + ".");
+    }
+
     answer.innerText = "MR AI: సమాధానం సిద్ధం చేస్తున్నాను... 🤖";
 
     try {
@@ -563,7 +568,13 @@ async function askAI(){
                 headers: {"Content-Type": "application/json"},
                 body: JSON.stringify({
                     message: question,
-                    history: mrAIHistory.slice(-10)
+                    history: [
+                        ...(localStorage.getItem("mrAIPersistentMemory") ? [
+                            {role:"user", text:"Remember this persistent user information: " + localStorage.getItem("mrAIPersistentMemory")},
+                            {role:"assistant", text:"I will use this saved information when relevant."}
+                        ] : []),
+                        ...mrAIHistory.slice(-10)
+                    ]
                 })
             }
         );
@@ -601,14 +612,23 @@ async function askAI(){
     }
 }
 
-/* Start a fresh MR AI conversation */
-function clearMRMemory(){
+/* New Chat: preserve personal memory */
+function newMRChat(){
     mrAIHistory = [];
     localStorage.removeItem("mrAIConversationHistory");
     document.getElementById("answer").innerText =
-        "MR AI: కొత్త conversation ప్రారంభమైంది! 😊";
+        "MR AI: కొత్త చాట్ ప్రారంభమైంది! 😊";
 }
- 
+
+/* Clear Memory: remove conversation and saved name */
+function clearMRMemory(){
+    mrAIHistory = [];
+    localStorage.removeItem("mrAIConversationHistory");
+    localStorage.removeItem("mrAIPersistentMemory");
+    document.getElementById("answer").innerText =
+        "MR AI: మీ Memory పూర్తిగా తొలగించబడింది! 😊";
+}
+
 /* MR AI 3.0 - Voice Assistant */
 
 let mrRecognition = null;
