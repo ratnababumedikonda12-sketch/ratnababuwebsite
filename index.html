@@ -606,7 +606,7 @@ async function askAI(){
             console.warn("MR AI memory could not be saved:", storageError);
         }
 
-        answer.innerText = "MR AI: " + reply;
+        answer.innerText = "MR AI: " + reply.replace(/\*\*/g, "");
         input.value = "";
 
     } catch(error) {
