@@ -554,8 +554,11 @@ async function askAI(){
     }
 
     const nameMatch = question.match(/నా\s*పేరు\s+([^\s.,!?]+)/);
-    if (nameMatch) {
-        localStorage.setItem("mrAIPersistentMemory", "The user's name is " + nameMatch[1] + ".");
+    const candidateName = nameMatch ? nameMatch[1] : "";
+    const invalidNames = ["ఏమిటి", "ఏంటి", "ఎవరు", "ఎక్కడ", "ఎందుకు", "ఎలా", "ఎంత"];
+
+    if (candidateName && !invalidNames.includes(candidateName)) {
+        localStorage.setItem("mrAIPersistentMemory", "The user's name is " + candidateName + ".");
     }
 
     answer.innerText = "MR AI: సమాధానం సిద్ధం చేస్తున్నాను... 🤖";
