@@ -165,12 +165,16 @@ font-weight:bold;
 
 <nav>
 <a href="#home" id="navHome">Home</a>
+
 <a href="#about" id="navAbout">About</a>
 <a href="#clock">Time</a>
 <a href="#wallet">Wallet</a>
 <a href="#calculator" id="navCalculator">Calculator</a>
 <a href="#contact" id="navContact">Contact</a>
 </nav>
+
+
+
 
 <div class="card" id="home">
 <h2 id="homeTitle">Home</h2>
@@ -188,25 +192,7 @@ font-weight:bold;
 <div class="card" id="mr-ai">
 <h2>🤖 MR AI Assistant</h2>
 <p>Ask me a question</p>
-<div id="mrAuthPanel" style="border:1px solid #999;padding:15px;border-radius:12px;margin:15px 0">
-<h3>🔐 MR AI Account</h3>
-<input id="mrEmail" type="email" placeholder="Email address">
-<input id="mrPassword" type="password" placeholder="Password">
-<br>
-<button onclick="mrSignUp()">Create Account</button>
-<button onclick="mrPasswordLogin()">Login</button>
-<hr>
-<button onclick="mrSendOTP()">Send OTP</button>
-<input id="mrOTP" type="text" placeholder="Enter OTP">
-<button onclick="mrVerifyOTP()">Verify OTP</button>
-<hr>
-<button onclick="mrForgotPassword()">Forgot Password</button>
-<input id="mrNewPassword" type="password" placeholder="New password">
-<button onclick="mrResetPassword()">Reset Password</button>
-<p id="mrAuthStatus">Please login to MR AI.</p>
-<button onclick="mrLogout()">Logout</button>
-</div>
-<div id="mrAIApp" style="display:none">
+<div id="mrAIApp">
 <input type="text" id="question"
 placeholder="Type your question...">
 <button onclick="askAI()">Ask MR AI</button>
@@ -918,6 +904,6 @@ t.whatsapp;
 }
 
 </script>
-<script src="mr-auth.js"></script>
+
 </body>
 </html>
