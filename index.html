@@ -533,6 +533,20 @@ Math.tan(n*Math.PI/180);
 
 let mrAIHistory = [];
 
+function createMRConversationId() {
+    if (window.crypto && window.crypto.randomUUID) {
+        return window.crypto.randomUUID();
+    }
+    return "mr-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+}
+
+let mrConversationId = localStorage.getItem("mrAIConversationId");
+
+if (!mrConversationId) {
+    mrConversationId = createMRConversationId();
+    localStorage.setItem("mrAIConversationId", mrConversationId);
+}
+
 try {
     const savedHistory = localStorage.getItem("mrAIConversationHistory");
     if (savedHistory) {
@@ -564,13 +578,27 @@ async function askAI(){
     answer.innerText = "MR AI: సమాధానం సిద్ధం చేస్తున్నాను... 🤖";
 
     try {
+        const { data: authData, error: authError } =
+            await mrSupabase.auth.getSession();
+
+        if (authError) throw authError;
+        if (!authData.session) {
+            throw new Error("Please login to MR AI first.");
+        }
+
+        const accessToken = authData.session.access_token;
+
         const response = await fetch(
             "https://mr-ai-backend-ys4i.onrender.com/api/chat",
             {
                 method: "POST",
-                headers: {"Content-Type": "application/json"},
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + accessToken
+                },
                 body: JSON.stringify({
                     message: question,
+                    conversationId: mrConversationId,
                     history: [
                         ...(localStorage.getItem("mrAIPersistentMemory") ? [
                             {role:"user", text:"Remember this persistent user information: " + localStorage.getItem("mrAIPersistentMemory")},
@@ -618,18 +646,54 @@ async function askAI(){
 /* New Chat: preserve personal memory */
 function newMRChat(){
     mrAIHistory = [];
+    mrConversationId = createMRConversationId();
+
+    localStorage.setItem("mrAIConversationId", mrConversationId);
     localStorage.removeItem("mrAIConversationHistory");
+
     document.getElementById("answer").innerText =
         "MR AI: కొత్త చాట్ ప్రారంభమైంది! 😊";
 }
 
 /* Clear Memory: remove conversation and saved name */
-function clearMRMemory(){
-    mrAIHistory = [];
-    localStorage.removeItem("mrAIConversationHistory");
-    localStorage.removeItem("mrAIPersistentMemory");
-    document.getElementById("answer").innerText =
-        "MR AI: మీ Memory పూర్తిగా తొలగించబడింది! 😊";
+async function clearMRMemory(){
+    const answer = document.getElementById("answer");
+
+    try {
+        const { data, error } = await mrSupabase.auth.getSession();
+
+        if (error) throw error;
+        if (!data.session) {
+            throw new Error("Please login to MR AI first.");
+        }
+
+        const response = await fetch(
+            "https://mr-ai-backend-ys4i.onrender.com/api/memory",
+            {
+                method: "DELETE",
+                headers: {
+                    "Authorization": "Bearer " + data.session.access_token
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.error || "Memory deletion failed.");
+        }
+
+        mrAIHistory = [];
+        mrConversationId = createMRConversationId();
+        localStorage.setItem("mrAIConversationId", mrConversationId);
+        localStorage.removeItem("mrAIConversationHistory");
+        localStorage.removeItem("mrAIPersistentMemory");
+
+        answer.innerText = "MR AI: మీ Memory పూర్తిగా తొలగించబడింది! 😊";
+    } catch (error) {
+        console.error("Clear Memory Error:", error);
+        answer.innerText = "MR AI: Memory తొలగించలేకపోయాను. " + error.message;
+    }
 }
 
 /* MR AI 3.0 - Voice Assistant */
