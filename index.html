@@ -192,6 +192,22 @@ font-weight:bold;
 <div class="card" id="mr-ai">
 <h2>🤖 MR AI Assistant</h2>
 <p>Ask me a question</p>
+
+<div id="mrAuthPanel" style="margin:15px 0;padding:15px;border:1px solid #888;border-radius:12px;">
+  <h3>🔐 MR AI Account Login</h3>
+  <input type="email" id="mrEmail" placeholder="Enter your email">
+  <input type="password" id="mrPassword" placeholder="Enter your password">
+  <button onclick="mrPasswordLogin()">Login</button>
+  <button onclick="mrSendOTP()">Send Login OTP</button>
+  <input type="text" id="mrOTP" placeholder="Enter OTP">
+  <button onclick="mrVerifyOTP()">Verify OTP</button>
+  <button onclick="mrForgotPassword()">Forgot Password</button>
+  <div id="mrPasswordResetPanel" style="display:none;">
+    <input type="password" id="mrNewPassword" placeholder="Enter new password">
+    <button onclick="mrResetPassword()">Reset Password</button>
+  </div>
+  <p id="mrAuthStatus">Please login to MR AI.</p>
+</div>
 <div id="mrAIApp">
 <input type="text" id="question"
 placeholder="Type your question...">
