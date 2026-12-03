@@ -1,4 +1,4 @@
-const mrSupabase = window.supabase.createClient(
+const mrSupabase = window.mrSupabase = window.supabase.createClient(
   "https://yleehlzzjuofzxpwxugb.supabase.co",
   "sb_publishable_Pt3RaUwAXJzs2GPdybDTjQ_T80XWOFN",
   {

@@ -579,7 +579,7 @@ async function askAI(){
 
     try {
         const { data: authData, error: authError } =
-            await mrSupabase.auth.getSession();
+            await window.mrSupabase.auth.getSession();
 
         if (authError) throw authError;
         if (!authData.session) {
@@ -660,7 +660,7 @@ async function clearMRMemory(){
     const answer = document.getElementById("answer");
 
     try {
-        const { data, error } = await mrSupabase.auth.getSession();
+        const { data, error } = await window.mrSupabase.auth.getSession();
 
         if (error) throw error;
         if (!data.session) {
