@@ -559,7 +559,7 @@ try {
     mrAIHistory = [];
 }
 
-<script>
+
 document.addEventListener('DOMContentLoaded', function(){
   var q = document.getElementById('question');
   if(q){
@@ -567,14 +567,18 @@ document.addEventListener('DOMContentLoaded', function(){
       if(e.key === 'Enter' && !e.shiftKey){
         e.preventDefault();
         askAI();
+     
       }
     });
   }
 });
-</script>
+
 async function askAI(){
     const input = document.getElementById("question");
+    const answer = document.getElementById("answer");
+    const question = input.value.trim();
     if (!question) {
+
         answer.innerText = "MR AI: దయచేసి మీ ప్రశ్న టైప్ చేయండి. 😊";
         return;
     }
