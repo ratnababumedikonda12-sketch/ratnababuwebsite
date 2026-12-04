@@ -645,7 +645,7 @@ async function askAI(){
 
     } catch(error) {
         console.error("MR AI Error:", error);
-        answer.innerText = "MR AI: ప్రస్తుతం సర్వర్‌తో కనెక్షన్ సమస్య ఉంది. మళ్లీ ప్రయత్నించండి.";
+        answer.innerText = "MR AI Error: " + (error.message || String(error));
     }
 }
 
