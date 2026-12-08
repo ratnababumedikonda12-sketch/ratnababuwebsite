@@ -1362,8 +1362,17 @@ whatsapp:"واٹس ایپ پر رابطہ کریں",
 
 function changeLanguage(){
 
-let lang=document.getElementById("language").value;
-let t=translations[lang];
+let selector = document.getElementById("language");
+if (!selector) return;
+
+let lang = selector.value || "en";
+let t = translations[lang] || translations.en;
+
+try {
+    localStorage.setItem("rwSelectedLanguage", lang);
+} catch (error) {
+    console.warn("Language preference could not be saved.");
+}
 document.documentElement.dir = ["ks","sd","ur"].includes(lang) ? "rtl" : "ltr";
 
 document.getElementById("title").innerText=t.title;
@@ -1394,6 +1403,29 @@ t.contactText;
 document.getElementById("whatsapp").innerText=
 t.whatsapp;
 
+}
+
+// Restore the visitor's saved language.
+function restoreSavedLanguage() {
+    const selector = document.getElementById("language");
+    if (!selector) return;
+
+    let saved = "en";
+
+    try {
+        saved = localStorage.getItem("rwSelectedLanguage") || "en";
+    } catch (error) {}
+
+    if (!translations[saved]) saved = "en";
+
+    selector.value = saved;
+    changeLanguage();
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", restoreSavedLanguage);
+} else {
+    restoreSavedLanguage();
 }
 
 </script>
