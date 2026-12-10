@@ -8,249 +8,229 @@
 <style>
 *{box-sizing:border-box}
 
-body{
-margin:0;
-font-family:Arial,sans-serif;
-text-align:center;
-background:linear-gradient(135deg,#ff0080,#7928ca,#00c6ff);
-color:white;
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
 }
 
-.banner{padding:30px 15px}
+body{
+  margin:0;
+  font-family:'Segoe UI',Arial,sans-serif;
+  text-align:center;
+  color:#243047;
+  background:linear-gradient(135deg,#eef4ff,#f8f5ff,#eafaff);
+  min-height:100vh;
+}
+
+.banner{
+  padding:45px 15px 30px;
+  background:linear-gradient(135deg,#ffffff,#eef2ff);
+  border-bottom:1px solid #e0e7ff;
+}
 
 .logo{
-width:120px;height:120px;border-radius:50%;
-background:white;margin:auto;
-display:flex;align-items:center;justify-content:center;
-color:#7928ca;font-size:25px;font-weight:bold;
+  width:105px;
+  height:105px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:30px;
+  background:linear-gradient(135deg,#4f46e5,#8b5cf6,#06b6d4);
+  color:white;
+  font-size:30px;
+  font-weight:800;
+  box-shadow:0 12px 28px rgba(79,70,229,.22);
 }
 
-h1{font-size:38px}
+h1{
+  color:#4338ca;
+  font-size:clamp(30px,6vw,44px);
+  margin:18px 0 8px;
+}
+
+.banner p{color:#64748b}
 
 .language{
-padding:10px;border-radius:10px;
-font-size:16px;font-weight:bold;
+  max-width:95%;
+  padding:11px 16px;
+  border:1px solid #c7d2fe;
+  border-radius:12px;
+  background:white;
+  color:#3730a3;
+  font-size:16px;
+  font-weight:700;
 }
 
 nav{
-background:white;padding:15px;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:7px;
+  padding:13px 8px;
+  background:rgba(255,255,255,.96);
+  box-shadow:0 5px 18px rgba(30,41,59,.09);
+  backdrop-filter:blur(12px);
 }
 
 nav a{
-text-decoration:none;color:#7928ca;
-font-weight:bold;margin:0 6px;
+  color:#4338ca;
+  text-decoration:none;
+  font-weight:700;
+  padding:10px 13px;
+  border-radius:22px;
+  transition:.2s;
+}
+
+nav a:hover{
+  background:#eef2ff;
+  transform:translateY(-2px);
 }
 
 .card{
-background:white;color:#333;
-width:90%;max-width:480px;
-margin:25px auto;padding:25px;
-border-radius:20px;
-box-shadow:0 8px 20px rgba(0,0,0,.3);
+  width:92%;
+  max-width:650px;
+  margin:25px auto;
+  padding:25px;
+  border-radius:22px;
+  background:rgba(255,255,255,.96);
+  color:#243047;
+  border:1px solid #e2e8f0;
+  box-shadow:0 10px 30px rgba(71,85,105,.09);
+  scroll-margin-top:90px;
 }
 
-/* TIME */
+.card h2{color:#4338ca}
+
+#mr-ai{
+  border:1px solid #c7d2fe;
+  background:linear-gradient(145deg,#fff,#f5f3ff);
+}
+
+#question{
+  width:100%;
+  min-height:85px;
+  padding:13px;
+  border:1px solid #cbd5e1;
+  border-radius:13px;
+  font:inherit;
+  resize:vertical;
+}
+
+button{
+  cursor:pointer;
+  border:0;
+  border-radius:12px;
+  padding:12px 17px;
+  margin:5px;
+  background:#4f46e5;
+  color:white;
+  font-size:15px;
+  font-weight:700;
+  transition:transform .2s,box-shadow .2s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 5px 13px rgba(79,70,229,.2);
+}
+
+#answer{
+  margin-top:15px;
+  padding:14px;
+  border-radius:12px;
+  background:#eef2ff;
+  color:#243047;
+  text-align:left;
+  overflow-wrap:anywhere;
+}
+
+#voiceStatus,#walletMessage{color:#475569}
 
 #time{
-font-size:40px;
-font-weight:bold;
-color:#7928ca;
+  font-size:clamp(30px,8vw,44px);
+  font-weight:800;
+  color:#4338ca;
 }
 
 #date,#day{
-font-size:20px;
-margin:8px;
+  font-size:19px;
+  margin:8px;
+  color:#475569;
 }
-
-/* WALLET */
 
 .wallet{
-background:linear-gradient(135deg,#111,#7928ca);
-color:white;
-border-radius:20px;
-padding:25px;
+  padding:25px;
+  border-radius:20px;
+  background:linear-gradient(135deg,#312e81,#6d28d9,#4338ca);
+  color:white;
+  box-shadow:0 12px 25px rgba(67,56,202,.2);
 }
+
+.wallet h2,.wallet p{color:white}
 
 .balance{
-font-size:40px;
-font-weight:bold;
-margin:15px;
+  margin:15px;
+  font-size:clamp(32px,8vw,42px);
+  font-weight:800;
 }
 
-.wallet button{
-border:0;
-padding:13px 20px;
-margin:5px;
-border-radius:20px;
-font-weight:bold;
-font-size:16px;
-}
-
-.add{background:#25D366;color:white}
-.withdraw{background:#ff9800;color:white}
-
-#walletMessage{
-margin-top:15px;
-font-weight:bold;
-}
-
-/* CALCULATOR */
+.wallet button{background:#ffffff;color:#4338ca}
+.wallet .add{background:#16a34a;color:white}
+.wallet .withdraw{background:#f59e0b;color:#241500}
 
 #display{
-width:100%;
-height:60px;
-font-size:24px;
-text-align:right;
-padding:10px;
-border:2px solid #7928ca;
-border-radius:10px;
-margin-bottom:10px;
+  width:100%;
+  height:65px;
+  margin-bottom:12px;
+  padding:12px;
+  border:2px solid #c7d2fe;
+  border-radius:13px;
+  background:#f8fafc;
+  color:#1e293b;
+  font-size:25px;
+  text-align:right;
 }
 
 .keys{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:7px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
 }
 
 .keys button{
-padding:14px 5px;
-border:0;
-border-radius:10px;
-background:#7928ca;
-color:white;
-font-size:17px;
-font-weight:bold;
+  min-width:0;
+  min-height:48px;
+  margin:0;
+  padding:12px 5px;
+  background:#4f46e5;
 }
 
-.operator{background:#ff9800!important}
-.scientific{background:#00897b!important}
-.clear{background:#e53935!important}
+.keys .operator{background:#f59e0b!important;color:#241500}
+.keys .scientific{background:#0f9488!important}
+.keys .clear{background:#e53935!important}
 
 .whatsapp{
-background:#25D366;
-color:white;
-border:0;
-padding:14px 25px;
-border-radius:25px;
-font-size:17px;
-font-weight:bold;
+  background:#16a34a;
+  color:white;
+  padding:14px 24px;
+  border-radius:25px;
 }
 
+input,textarea,select{font-family:inherit}
 
-/* RATNABABU WORLD LIGHT PROFESSIONAL DESIGN */
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 80px;
-}
-
-body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    color: #243047;
-    background: linear-gradient(135deg, #eef4ff, #f8f5ff, #eafaff);
-    min-height: 100vh;
-}
-
-.banner {
-    padding: 45px 15px 30px;
-}
-
-.logo {
-    width: 110px;
-    height: 110px;
-    border-radius: 28px;
-    background: linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4);
-    color: white;
-    box-shadow: 0 8px 25px rgba(99,102,241,.25);
-}
-
-h1 {
-    color: #4338ca;
-    font-size: clamp(30px, 6vw, 44px);
-}
-
-.banner p {
-    color: #475569;
-}
-
-.language {
-    background: white;
-    color: #4338ca;
-    border: 1px solid #c7d2fe;
-}
-
-nav {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    background: rgba(255,255,255,.96);
-    padding: 14px 8px;
-    box-shadow: 0 4px 18px rgba(30,41,59,.08);
-}
-
-nav a {
-    color: #4338ca;
-    text-decoration: none;
-    font-weight: 700;
-    padding: 9px 12px;
-    border-radius: 20px;
-}
-
-nav a:hover {
-    background: #eef2ff;
-}
-
-.card {
-    background: rgba(255,255,255,.97);
-    color: #243047;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 8px 25px rgba(71,85,105,.09);
-}
-
-#time {
-    color: #4338ca;
-}
-
-#date, #day {
-    color: #475569;
-}
-
-#display, input, textarea, select {
-    color: #1e293b;
-    background: white;
-}
-
-#walletMessage, #answer, #voiceStatus {
-    color: #334155;
-}
-
-.logo, .card, nav, button {
-    transition: all .25s ease;
-}
-
-@media (max-width: 600px) {
-    .banner {
-        padding: 30px 10px 20px;
-    }
-
-    nav {
-        gap: 5px;
-    }
-
-    nav a {
-        font-size: 13px;
-        padding: 8px 9px;
-    }
-
-    .card {
-        width: 94%;
-        padding: 18px;
-    }
+@media(max-width:600px){
+  .banner{padding:30px 10px 22px}
+  .logo{width:88px;height:88px;border-radius:25px}
+  nav{gap:5px;padding:10px 5px}
+  nav a{font-size:13px;padding:8px 9px}
+  .card{width:94%;padding:18px;margin:18px auto}
+  .wallet{padding:18px}
+  .keys{gap:6px}
+  .keys button{font-size:15px}
 }
 
 </style>
@@ -292,6 +272,7 @@ nav a:hover {
 <option value="sat">ᱥᱟᱱᱛᱟᱲᱤ</option>
 <option value="sd">سنڌي</option>
 <option value="ur">اردو</option>
+<option value="he">עברית (Hebrew)</option>
 </select>
 
 </div>
@@ -322,23 +303,51 @@ nav a:hover {
 <p id="aboutText2">Welcome to my world!</p>
 </div>
 <div class="card" id="mr-ai">
-<h2>🤖 MR AI Assistant</h2>
-<p>Ask me a question</p>
+<h2 id="mrAiTitle">🤖 MR AI Assistant</h2>
+<p id="mrAiQuestion">Ask me a question</p>
 
 
 
 <textarea id="question" rows="3" placeholder="Type your question... (Enter = Send)"></textarea>
 <br>
-<button onclick="askAI()">Ask MR AI</button>
-<button onclick="newMRChat()">🆕 New Chat</button>
-<button onclick="clearMRMemory()">🗑️ Clear Memory</button>
+<button id="askMRButton" onclick="askAI()">Ask MR AI</button>
+<button id="newChatButton" onclick="newMRChat()">🆕 New Chat</button>
+<button id="clearMemoryButton" onclick="clearMRMemory()">🗑️ Clear Memory</button>
 <div style="margin:15px 0">
-<button onclick="startMRVoice()">🎤 Speak</button>
-<button onclick="speakMRAnswer()">🔊 Listen</button>
-<button onclick="stopMRVoice()">⏹ Stop</button>
+<button id="speakButton" onclick="startMRVoice()">🎤 Speak</button>
+<button id="listenButton" onclick="speakMRAnswer()">🔊 Listen</button>
+<button id="stopButton" onclick="stopMRVoice()">⏹ Stop</button>
+<button id="mrTranslateButton" onclick="openMRTranslator()">🌐 Translate</button>
+<select id="mrTranslateLanguage" onchange="translateMRAnswer()" style="display:none;margin:8px;padding:8px;border-radius:8px;">
+<option value="">Select Language</option>
+<option value="te">తెలుగు</option>
+<option value="en">English</option>
+<option value="hi">हिन्दी</option>
+<option value="ta">தமிழ்</option>
+<option value="kn">ಕನ್ನಡ</option>
+<option value="ml">മലയാളം</option>
+<option value="mr">मराठी</option>
+<option value="bn">বাংলা</option>
+<option value="as">অসমীয়া</option>
+<option value="brx">बोडो</option>
+<option value="doi">डोगरी</option>
+<option value="gu">ગુજરાતી</option>
+<option value="ks">کٲشُر</option>
+<option value="kok">कोंकणी</option>
+<option value="mai">मैथिली</option>
+<option value="mni">মণিপুরী</option>
+<option value="ne">नेपाली</option>
+<option value="or">ଓଡ଼ିଆ</option>
+<option value="pa">ਪੰਜਾਬੀ</option>
+<option value="sa">संस्कृतम्</option>
+<option value="sat">ᱥᱟᱱᱛᱟᱲᱤ</option>
+<option value="sd">سنڌي</option>
+<option value="ur">اردو</option>
+
+<option value="he">עברית (Hebrew)</option></select>
 </div>
 
-<div id="answer">MR AI: Hello! Ask me something. 😊</div>
+<div id="answer">MR AI: నమస్కారం! నన్ను ఏదైనా అడగండి. 😊</div>
 <p id="voiceStatus">Voice assistant ready.</p>
 </div>
 </div>
@@ -347,7 +356,7 @@ nav a:hover {
 
 <div class="card" id="clock">
 
-<h2>🕐 Live Time</h2>
+<h2 id="timeTitle">🕐 Live Time</h2>
 
 <div id="time">00:00:00</div>
 
@@ -363,19 +372,19 @@ nav a:hover {
 
 <div class="wallet">
 
-<h2>💰 Ratnababu Wallet</h2>
+<h2 id="walletTitle">💰 Ratnababu Wallet</h2>
 
-<p>Wallet Balance</p>
+<p id="walletBalanceLabel">Wallet Balance</p>
 
 <div class="balance">
 ₹<span id="balance">0.00</span>
 </div>
 
-<button class="add" onclick="addMoney()">
+<button id="addMoneyButton" class="add" onclick="addMoney()">
 ➕ Add Money
 </button>
 
-<button class="withdraw" onclick="withdrawMoney()">
+<button id="withdrawButton" class="withdraw" onclick="withdrawMoney()">
 💸 Withdraw
 </button>
 
@@ -455,42 +464,47 @@ Contact Me on WhatsApp
 
 /* TIME */
 
+
 function updateClock(){
+    const now = new Date();
+    const lang = localStorage.getItem("rwSelectedLanguage") || "en";
 
-let now=new Date();
+    const locales = {
+        te:"te-IN", en:"en-IN", hi:"hi-IN", ta:"ta-IN",
+        kn:"kn-IN", ml:"ml-IN", mr:"mr-IN", bn:"bn-IN",
+        as:"as-IN", brx:"brx-IN", doi:"doi-IN", gu:"gu-IN",
+        ks:"ks-IN", kok:"kok-IN", mai:"mai-IN", mni:"mni-IN",
+        ne:"ne-NP", or:"or-IN", pa:"pa-IN", sa:"sa-IN",
+        sat:"sat-IN", sd:"sd-IN", ur:"ur-IN", he:"he-IL"
+    };
 
-let h=now.getHours();
-let m=now.getMinutes();
-let s=now.getSeconds();
+    let locale = locales[lang] || "en-IN";
 
-let ampm=h>=12?"PM":"AM";
+    try {
+        document.getElementById("time").innerText =
+            new Intl.DateTimeFormat(locale, {
+                hour:"2-digit", minute:"2-digit", second:"2-digit",
+                hour12:true
+            }).format(now);
 
-h=h%12;
-h=h?h:12;
+        document.getElementById("date").innerText =
+            new Intl.DateTimeFormat(locale, {
+                day:"2-digit", month:"2-digit", year:"numeric"
+            }).format(now);
 
-h=String(h).padStart(2,"0");
-m=String(m).padStart(2,"0");
-s=String(s).padStart(2,"0");
+        document.getElementById("day").innerText =
+            new Intl.DateTimeFormat(locale, {
+                weekday:"long"
+            }).format(now);
 
-document.getElementById("time").innerText=
-h+":"+m+":"+s+" "+ampm;
-
-let d=String(now.getDate()).padStart(2,"0");
-let mo=String(now.getMonth()+1).padStart(2,"0");
-let y=now.getFullYear();
-
-document.getElementById("date").innerText=
-d+"/"+mo+"/"+y;
-
-let days=[
-"Sunday","Monday","Tuesday",
-"Wednesday","Thursday","Friday","Saturday"
-];
-
-document.getElementById("day").innerText=
-days[now.getDay()];
-
+    } catch(error) {
+        document.getElementById("time").innerText = now.toLocaleTimeString();
+        document.getElementById("date").innerText = now.toLocaleDateString();
+        document.getElementById("day").innerText =
+            now.toLocaleDateString("en-IN", {weekday:"long"});
+    }
 }
+
 
 updateClock();
 setInterval(updateClock,1000);
@@ -500,67 +514,77 @@ setInterval(updateClock,1000);
 
 let balance=0;
 
-function addMoney(){
 
-let amount=prompt("Enter amount:");
+const walletTexts = {
+te:["మొత్తం నమోదు చేయండి:","జమ చేయబడింది (డెమో)","వాలెట్‌లో ₹0.00 బ్యాలెన్స్ ఉంది","విత్‌డ్రా మొత్తాన్ని నమోదు చేయండి:","విత్‌డ్రా చేయబడింది (డెమో)","తగినంత బ్యాలెన్స్ లేదు"],
+en:["Enter amount:","added (Demo)","Wallet balance is ₹0.00","Enter withdrawal amount:","withdrawn (Demo)","Insufficient demo balance"],
+hi:["राशि दर्ज करें:","जमा किया गया (डेमो)","वॉलेट बैलेंस ₹0.00 है","निकासी राशि दर्ज करें:","निकाले गए (डेमो)","अपर्याप्त बैलेंस"],
+ta:["தொகையை உள்ளிடவும்:","சேர்க்கப்பட்டது (டெமோ)","வாலட் இருப்பு ₹0.00","திரும்பப் பெறும் தொகையை உள்ளிடவும்:","திரும்பப் பெறப்பட்டது (டெமோ)","போதுமான இருப்பு இல்லை"],
+kn:["ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ:","ಸೇರಿಸಲಾಗಿದೆ (ಡೆಮೊ)","ವಾಲೆಟ್ ಬ್ಯಾಲೆನ್ಸ್ ₹0.00","ಹಿಂಪಡೆಯುವ ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ:","ಹಿಂಪಡೆಯಲಾಗಿದೆ (ಡೆಮೊ)","ಸಾಕಷ್ಟು ಬ್ಯಾಲೆನ್ಸ್ ಇಲ್ಲ"],
+ml:["തുക നൽകുക:","ചേർത്തു (ഡെമോ)","വാലറ്റ് ബാലൻസ് ₹0.00","പിൻവലിക്കൽ തുക നൽകുക:","പിൻവലിച്ചു (ഡെമോ)","മതിയായ ബാലൻസ് ഇല്ല"],
+mr:["रक्कम टाका:","जमा केले (डेमो)","वॉलेट शिल्लक ₹0.00","काढण्याची रक्कम टाका:","काढले (डेमो)","पुरेशी शिल्लक नाही"],
+bn:["পরিমাণ লিখুন:","জমা হয়েছে (ডেমো)","ওয়ালেট ব্যালেন্স ₹0.00","তোলার পরিমাণ লিখুন:","তোলা হয়েছে (ডেমো)","পর্যাপ্ত ব্যালেন্স নেই"],
+as:["পৰিমাণ লিখক:","জমা কৰা হৈছে (ডেমো)","ৱালেট বেলেঞ্চ ₹0.00","উলিওৱাৰ পৰিমাণ লিখক:","উলিওৱা হৈছে (ডেমো)","পৰ্যাপ্ত বেলেঞ্চ নাই"],
+brx:["रकम लिर:","जमा खालामबाय (डेमो)","वालेट बेलेन्स ₹0.00","लांनाय रकम लिर:","लांबाय (डेमो)","गोबां बेलेन्स गैया"],
+doi:["रकम दर्ज करो:","जमा कीता (डेमो)","वॉलेट बैलेंस ₹0.00","कढने आह्ली रकम दर्ज करो:","कढी लैता (डेमो)","काफी बैलेंस नेईं"],
+gu:["રકમ દાખલ કરો:","જમા થઈ (ડેમો)","વૉલેટ બેલેન્સ ₹0.00","ઉપાડવાની રકમ દાખલ કરો:","ઉપાડવામાં આવી (ડેમો)","પૂરતું બેલેન્સ નથી"],
+ks:["رقم درج کریو:","جمع گژھ (ڈیمو)","والیٹ بیلنس ₹0.00","واپسی ہٕند رقم درج کریو:","واپس کٔر (ڈیمو)","بیلنس کافی چھُ نہ"],
+kok:["रक्कम बरयात:","जमा जालें (डेमो)","वॉलेट शिल्लक ₹0.00","काडपाची रक्कम बरयात:","काडलें (डेमो)","पुरेशी शिल्लक ना"],
+mai:["रकम लिखू:","जमा भेल (डेमो)","वॉलेट बैलेंस ₹0.00","निकासी रकम लिखू:","निकालल गेल (डेमो)","पर्याप्त बैलेंस नहि"],
+mni:["মশিং অমা হাপচিল্লু:","হাপচিল্লে (ডেমো)","ওয়ালেট ব্যালেন্স ₹0.00","লৌথোকপা মশিং হাপচিল্লু:","লৌথোক্লে (ডেমো)","ব্যালেন্স যথেষ্ট নত্তে"],
+ne:["रकम प्रविष्ट गर्नुहोस्:","जम्मा भयो (डेमो)","वालेट ब्यालेन्स ₹0.00","झिक्ने रकम प्रविष्ट गर्नुहोस्:","झिकियो (डेमो)","पर्याप्त ब्यालेन्स छैन"],
+or:["ପରିମାଣ ଲେଖନ୍ତୁ:","ଜମା ହେଲା (ଡେମୋ)","ୱାଲେଟ୍ ବାଲାନ୍ସ ₹0.00","ଉଠାଣ ପରିମାଣ ଲେଖନ୍ତୁ:","ଉଠାଯାଇଛି (ଡେମୋ)","ପର୍ଯ୍ୟାପ୍ତ ବାଲାନ୍ସ ନାହିଁ"],
+pa:["ਰਕਮ ਦਰਜ ਕਰੋ:","ਜਮ੍ਹਾਂ ਹੋਇਆ (ਡੈਮੋ)","ਵਾਲਿਟ ਬੈਲੈਂਸ ₹0.00","ਕਢਵਾਉਣ ਦੀ ਰਕਮ ਦਰਜ ਕਰੋ:","ਕਢਵਾਇਆ ਗਿਆ (ਡੈਮੋ)","ਕਾਫ਼ੀ ਬੈਲੈਂਸ ਨਹੀਂ"],
+sa:["राशिं लिखतु:","निक्षिप्तम् (डेमो)","कोशे ₹0.00 अस्ति","अपहरणराशिं लिखतु:","अपहृतम् (डेमो)","पर्याप्तं शेषं नास्ति"],
+sat:["ᱴᱟᱠᱟ ᱚᱞ ᱢᱮ:","ᱡᱚᱢᱟ ᱮᱱᱟ (ᱰᱮᱢᱚ)","ᱣᱟᱞᱮᱴ ᱵᱮᱞᱮᱱᱥ ₹0.00","ᱚᱰᱚᱠ ᱴᱟᱠᱟ ᱚᱞ ᱢᱮ:","ᱚᱰᱚᱠ ᱮᱱᱟ (ᱰᱮᱢᱚ)","ᱵᱟᱹᱲᱛᱤ ᱵᱮᱞᱮᱱᱥ ᱵᱟᱹᱱᱩᱜᱼᱟ"],
+sd:["رقم داخل ڪريو:","جمع ٿيو (ڊيمو)","والٽ بيلنس ₹0.00 آهي","ڪڍڻ جي رقم داخل ڪريو:","ڪڍيو ويو (ڊيمو)","بيلنس ڪافي ناهي"],
+ur:["رقم درج کریں:","جمع ہو گئی (ڈیمو)","والیٹ بیلنس ₹0.00 ہے","نکالنے کی رقم درج کریں:","نکال لی گئی (ڈیمو)","ناکافی بیلنس"]
+};
 
-if(amount && !isNaN(amount) && Number(amount)>0){
-
-balance+=Number(amount);
-
-document.getElementById("balance").innerText=
-balance.toFixed(2);
-
-document.getElementById("walletMessage").innerText=
-"₹"+Number(amount).toFixed(2)+" added (Demo)";
-
+function getWalletText(index){
+    const lang = localStorage.getItem("rwSelectedLanguage") || "en";
+    return (walletTexts[lang] || walletTexts.en)[index];
 }
 
+function addMoney(){
+    let amount = prompt(getWalletText(0));
+    if(amount && !isNaN(amount) && Number(amount)>0){
+        balance += Number(amount);
+        document.getElementById("balance").innerText = balance.toFixed(2);
+        document.getElementById("walletMessage").innerText =
+            "₹" + Number(amount).toFixed(2) + " " + getWalletText(1);
+    }
 }
 
 function withdrawMoney(){
+    if(balance<=0){
+        document.getElementById("walletMessage").innerText = getWalletText(2);
+        return;
+    }
 
-if(balance<=0){
+    let amount = prompt(getWalletText(3));
 
-document.getElementById("walletMessage").innerText=
-"Wallet balance is ₹0.00";
+    if(amount && !isNaN(amount) && Number(amount)>0){
+        amount = Number(amount);
 
-return;
-
-}
-
-let amount=prompt("Enter withdrawal amount:");
-
-if(amount && !isNaN(amount) && Number(amount)>0){
-
-amount=Number(amount);
-
-if(amount<=balance){
-
-balance-=amount;
-
-document.getElementById("balance").innerText=
-balance.toFixed(2);
-
-document.getElementById("walletMessage").innerText=
-"₹"+amount.toFixed(2)+" withdrawn (Demo)";
-
-}else{
-
-document.getElementById("walletMessage").innerText=
-"Insufficient demo balance";
-
-}
-
-}
-
+        if(amount<=balance){
+            balance -= amount;
+            document.getElementById("balance").innerText = balance.toFixed(2);
+            document.getElementById("walletMessage").innerText =
+                "₹" + amount.toFixed(2) + " " + getWalletText(4);
+        }else{
+            document.getElementById("walletMessage").innerText = getWalletText(5);
+        }
+    }
 }
 
 
 /* CALCULATOR */
 
 function press(v){
-document.getElementById("display").value+=v;
+const d = document.getElementById("display");
+if (!d) return;
+d.value += String(v);
 }
 
 function clearCalc(){
@@ -575,16 +599,25 @@ d.value=d.value.slice(0,-1);
 }
 
 function calculate(){
+const d = document.getElementById("display");
+if (!d || !d.value.trim()) return;
 
-let d=document.getElementById("display");
+try {
+  const expression = d.value;
+  if (!/^[0-9+*/().%\s-]+$/.test(expression)) {
+    throw new Error("Invalid expression");
+  }
 
-try{
-d.value=Function("return "+d.value)();
+  const result = Function('"use strict"; return (' + expression + ')')();
+
+  if (!Number.isFinite(result)) {
+    throw new Error("Invalid result");
+  }
+
+  d.value = String(Number(result.toPrecision(12)));
+} catch (error) {
+  d.value = "Error";
 }
-catch{
-d.value="Error";
-}
-
 }
 
 function getNum(){
@@ -846,7 +879,22 @@ function getMRVoiceLanguage(){
         kn:"kn-IN",
         ml:"ml-IN",
         mr:"mr-IN",
-        bn:"bn-IN"
+        bn:"bn-IN",
+        as:"as-IN",
+        brx:"brx-IN",
+        doi:"doi-IN",
+        gu:"gu-IN",
+        ks:"ks-IN",
+        kok:"kok-IN",
+        mai:"mai-IN",
+        mni:"mni-IN",
+        ne:"ne-NP",
+        or:"or-IN",
+        pa:"pa-IN",
+        sa:"sa-IN",
+        sat:"sat-IN",
+        sd:"sd-IN",
+        ur:"ur-IN"
     };
     return map[lang] || "en-IN";
 }
@@ -1340,6 +1388,24 @@ contactTitle:"رابطو",
 contactText:"واٽس ايپ ذريعي مون سان رابطو ڪريو۔",
 whatsapp:"واٽس ايپ تي رابطو ڪريو",
 },
+he:{
+title:"עולם רטנבאבו",
+welcome:"ברוכים הבאים לאתר הרשמי שלי!",
+home:"בית",
+about:"אודות",
+calculator:"מחשבון",
+contact:"יצירת קשר",
+homeTitle:"בית",
+homeText1:"ברוכים הבאים לעולם רטנבאבו.",
+homeText2:"תודה שביקרתם באתר שלי.",
+aboutTitle:"אודות רטנבאבו",
+aboutText1:"שמי רטנבאבו.",
+aboutText2:"ברוכים הבאים לעולם שלי!",
+calculatorTitle:"מחשבון מדעי",
+contactTitle:"יצירת קשר",
+contactText:"צרו איתי קשר ישירות דרך WhatsApp.",
+whatsapp:"צרו קשר ב-WhatsApp"
+},
 ur:{
 title:"رتنابابو ورلڈ",
 welcome:"میری سرکاری ویب سائٹ پر خوش آمدید!",
@@ -1360,49 +1426,263 @@ whatsapp:"واٹس ایپ پر رابطہ کریں",
 }
 };
 
-function changeLanguage(){
 
-let selector = document.getElementById("language");
-if (!selector) return;
 
-let lang = selector.value || "en";
-let t = translations[lang] || translations.en;
+const uiTranslationKeys = [
+"mrAiTitle","mrAiQuestion","askMRButton","newChatButton",
+"clearMemoryButton","speakButton","listenButton","stopButton",
+"timeTitle","walletTitle","walletBalanceLabel","addMoneyButton",
+"withdrawButton","voiceStatus","questionPlaceholder",
+"navTime","navWallet","navARConnect"
+];
 
-try {
-    localStorage.setItem("rwSelectedLanguage", lang);
-} catch (error) {
-    console.warn("Language preference could not be saved.");
+const uiTranslationRows = {
+te:["🤖 MR AI సహాయకుడు","మీ ప్రశ్న అడగండి","MR AIని అడగండి","కొత్త చాట్","మెమరీ తొలగించు","మాట్లాడండి","వినండి","ఆపండి","🕐 ప్రత్యక్ష సమయం","💰 రత్నబాబు వాలెట్","వాలెట్ బ్యాలెన్స్","➕ డబ్బు జోడించండి","💸 డబ్బు తీసుకోండి","వాయిస్ అసిస్టెంట్ సిద్ధంగా ఉంది","మీ ప్రశ్న టైప్ చేయండి...","సమయం","వాలెట్","📹 AR Connect"],
+en:["🤖 MR AI Assistant","Ask me a question","Ask MR AI","New Chat","Clear Memory","Speak","Listen","Stop","🕐 Live Time","💰 Ratnababu Wallet","Wallet Balance","➕ Add Money","💸 Withdraw","Voice assistant ready","Type your question...","Time","Wallet","📹 AR Connect"],
+hi:["🤖 MR AI सहायक","अपना प्रश्न पूछें","MR AI से पूछें","नई चैट","मेमोरी मिटाएँ","बोलें","सुनें","रोकें","🕐 लाइव समय","💰 रत्नबाबू वॉलेट","वॉलेट बैलेंस","➕ पैसे जोड़ें","💸 पैसे निकालें","वॉइस सहायक तैयार है","अपना प्रश्न लिखें...","समय","वॉलेट","📹 AR Connect"],
+ta:["🤖 MR AI உதவியாளர்","உங்கள் கேள்வியைக் கேளுங்கள்","MR AI-யிடம் கேளுங்கள்","புதிய உரையாடல்","நினைவகத்தை அழி","பேசு","கேள்","நிறுத்து","🕐 நேரலை நேரம்","💰 ரத்னபாபு பணப்பை","பணப்பை இருப்பு","➕ பணம் சேர்","💸 பணம் எடு","குரல் உதவியாளர் தயார்","உங்கள் கேள்வியை எழுதுங்கள்...","நேரம்","பணப்பை","📹 AR Connect"],
+kn:["🤖 MR AI ಸಹಾಯಕ","ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಕೇಳಿ","MR AI ಕೇಳಿ","ಹೊಸ ಚಾಟ್","ಸ್ಮರಣೆ ಅಳಿಸಿ","ಮಾತನಾಡಿ","ಕೇಳಿ","ನಿಲ್ಲಿಸಿ","🕐 ನೇರ ಸಮಯ","💰 ರತ್ನಬಾಬು ವಾಲೆಟ್","ವಾಲೆಟ್ ಬಾಕಿ","➕ ಹಣ ಸೇರಿಸಿ","💸 ಹಣ ಹಿಂಪಡೆಯಿರಿ","ಧ್ವನಿ ಸಹಾಯಕ ಸಿದ್ಧವಾಗಿದೆ","ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಬರೆಯಿರಿ...","ಸಮಯ","ವಾಲೆಟ್","📹 AR Connect"],
+ml:["🤖 MR AI സഹായി","നിങ്ങളുടെ ചോദ്യം ചോദിക്കൂ","MR AIയോട് ചോദിക്കൂ","പുതിയ ചാറ്റ്","മെമ്മറി മായ്ക്കുക","സംസാരിക്കുക","കേൾക്കുക","നിർത്തുക","🕐 തത്സമയ സമയം","💰 രത്നബാബു വാലറ്റ്","വാലറ്റ് ബാലൻസ്","➕ പണം ചേർക്കുക","💸 പണം പിൻവലിക്കുക","വോയ്സ് അസിസ്റ്റന്റ് തയ്യാറാണ്","നിങ്ങളുടെ ചോദ്യം ടൈപ്പ് ചെയ്യുക...","സമയം","വാലറ്റ്","📹 AR Connect"],
+mr:["🤖 MR AI सहाय्यक","तुमचा प्रश्न विचारा","MR AI ला विचारा","नवीन चॅट","मेमरी पुसून टाका","बोला","ऐका","थांबवा","🕐 थेट वेळ","💰 रत्नबाबू वॉलेट","वॉलेट शिल्लक","➕ पैसे जोडा","💸 पैसे काढा","व्हॉइस सहाय्यक तयार आहे","तुमचा प्रश्न लिहा...","वेळ","वॉलेट","📹 AR Connect"],
+bn:["🤖 MR AI সহায়ক","আপনার প্রশ্ন করুন","MR AI-কে জিজ্ঞাসা করুন","নতুন চ্যাট","মেমরি মুছুন","বলুন","শুনুন","থামুন","🕐 লাইভ সময়","💰 রত্নবাবু ওয়ালেট","ওয়ালেট ব্যালেন্স","➕ টাকা যোগ করুন","💸 টাকা তুলুন","ভয়েস সহায়ক প্রস্তুত","আপনার প্রশ্ন লিখুন...","সময়","ওয়ালেট","📹 AR Connect"],
+as:["🤖 MR AI সহায়ক","আপোনাৰ প্ৰশ্ন সুধক","MR AI-ক সুধক","নতুন চেট","মেমৰি মচক","কওক","শুনক","ৰখাওক","🕐 লাইভ সময়","💰 ৰত্নবাবু ৱালেট","ৱালেট বেলেঞ্চ","➕ টকা যোগ কৰক","💸 টকা উলিয়াওক","ভইচ সহায়ক সাজু","আপোনাৰ প্ৰশ্ন লিখক...","সময়","ৱালেট","📹 AR Connect"],
+brx:["🤖 MR AI सहायक","नोंथांनि सोंलुं सों","MR AI खौ सों","गोदान चेट","मेमोरि खोमोर","बुं","खोनासं","बंद खालाम","🕐 थांना सम","💰 Ratnababu Wallet","Wallet Balance","➕ पैसा हो","💸 पैसा ओंखार","Voice सहायक थियार","नोंथांनि सोंलुं लिर...","सम","Wallet","📹 AR Connect"],
+doi:["🤖 MR AI सहायक","अपना सवाल पुछो","MR AI कन्नै पुछो","नमीं चैट","मेमरी मिटाओ","बोलो","सुनो","रोको","🕐 लाइव समां","💰 रत्नबाबू वॉलेट","वॉलेट बैलेंस","➕ पैसे जोड़ो","💸 पैसे कड्डो","वॉइस सहायक तैयार","अपना सवाल लिखो...","समां","वॉलेट","📹 AR Connect"],
+gu:["🤖 MR AI સહાયક","તમારો પ્રશ્ન પૂછો","MR AI ને પૂછો","નવી ચેટ","મેમરી સાફ કરો","બોલો","સાંભળો","રોકો","🕐 લાઇવ સમય","💰 રત્નબાબુ વૉલેટ","વૉલેટ બેલેન્સ","➕ પૈસા ઉમેરો","💸 પૈસા ઉપાડો","વૉઇસ સહાયક તૈયાર છે","તમારો પ્રશ્ન લખો...","સમય","વૉલેટ","📹 AR Connect"],
+ks:["🤖 MR AI مددگار","پنٛنۍ سوال پٔژھِو","MR AI سٟتۍ پٔژھِو","نَو چیٹ","یادداشت مِٹٲو","وَتٲو","بوزِو","بند کٔرِو","🕐 لایِو وقت","💰 رتن بابو والٹ","والٹ بیلنس","➕ پیسہ جمع کٔرِو","💸 پیسہ کٔڈِو","آواز مددگار تیار","پنٛنۍ سوال لیکھِو...","وقت","والٹ","📹 AR Connect"],
+kok:["🤖 MR AI सहाय्यक","तुमचो प्रस्न विचारात","MR AI क विचारात","नवो चॅट","मेमरी पुसात","उलोवचें","आयकचें","थांबोवचें","🕐 थेट वेळ","💰 रत्नबाबू वॉलेट","वॉलेट शिल्लक","➕ पयशे जोडात","💸 पयशे काडात","आवाज सहाय्यक तयार","तुमचो प्रस्न बरयात...","वेळ","वॉलेट","📹 AR Connect"],
+mai:["🤖 MR AI सहायक","अपन प्रश्न पूछू","MR AI सँ पूछू","नव चैट","मेमोरी मेटाउ","बोलू","सुनू","रोकू","🕐 लाइव समय","💰 रत्नबाबू वॉलेट","वॉलेट बैलेंस","➕ पैसा जोड़ू","💸 पैसा निकालू","वॉइस सहायक तैयार","अपन प्रश्न लिखू...","समय","वॉलेट","📹 AR Connect"],
+mni:["🤖 MR AI মতমগী","নহাক্কী ৱাহং হায়বিয়ু","MR AI দা হংবিয়ু","অনৌবা চ্যাট","মেমোরি মুত্থৎপা","ৱারৌ","তাবিয়ু","লেপ্পিয়ু","🕐 লাইভ মতম","💰 রত্নবাবু ৱালেট","ৱালেট ব্যালেন্স","➕ মশিং হাপচিনবা","💸 মশিং লৌথোকপা","ভয়েস সহায়ক প্রস্তুত","নহাক্কী ৱাহং ইবা...","মতম","ৱালেট","📹 AR Connect"],
+ne:["🤖 MR AI सहायक","आफ्नो प्रश्न सोध्नुहोस्","MR AI लाई सोध्नुहोस्","नयाँ च्याट","मेमोरी मेटाउनुहोस्","बोल्नुहोस्","सुन्नुहोस्","रोक्नुहोस्","🕐 प्रत्यक्ष समय","💰 रत्नबाबु वालेट","वालेट मौज्दात","➕ पैसा थप्नुहोस्","💸 पैसा झिक्नुहोस्","भ्वाइस सहायक तयार छ","आफ्नो प्रश्न लेख्नुहोस्...","समय","वालेट","📹 AR Connect"],
+or:["🤖 MR AI ସହାୟକ","ଆପଣଙ୍କ ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ","MR AI କୁ ପଚାରନ୍ତୁ","ନୂଆ ଚାଟ୍","ମେମୋରି ହଟାନ୍ତୁ","କୁହନ୍ତୁ","ଶୁଣନ୍ତୁ","ବନ୍ଦ କରନ୍ତୁ","🕐 ସିଧାସଳଖ ସମୟ","💰 ରତ୍ନବାବୁ ୱାଲେଟ୍","ୱାଲେଟ୍ ବାଲାନ୍ସ","➕ ଟଙ୍କା ଯୋଡନ୍ତୁ","💸 ଟଙ୍କା ଉଠାନ୍ତୁ","ଭଏସ୍ ସହାୟକ ପ୍ରସ୍ତୁତ","ଆପଣଙ୍କ ପ୍ରଶ୍ନ ଲେଖନ୍ତୁ...","ସମୟ","ୱାଲେଟ୍","📹 AR Connect"],
+pa:["🤖 MR AI ਸਹਾਇਕ","ਆਪਣਾ ਸਵਾਲ ਪੁੱਛੋ","MR AI ਨੂੰ ਪੁੱਛੋ","ਨਵੀਂ ਚੈਟ","ਮੈਮੋਰੀ ਮਿਟਾਓ","ਬੋਲੋ","ਸੁਣੋ","ਰੋਕੋ","🕐 ਲਾਈਵ ਸਮਾਂ","💰 ਰਤਨਬਾਬੂ ਵਾਲਿਟ","ਵਾਲਿਟ ਬਕਾਇਆ","➕ ਪੈਸੇ ਜੋੜੋ","💸 ਪੈਸੇ ਕਢੋ","ਵੌਇਸ ਸਹਾਇਕ ਤਿਆਰ ਹੈ","ਆਪਣਾ ਸਵਾਲ ਲਿਖੋ...","ਸਮਾਂ","ਵਾਲਿਟ","📹 AR Connect"],
+sa:["🤖 MR AI सहायः","स्वप्रश्नं पृच्छतु","MR AI पृच्छतु","नूतनः संवादः","स्मृतिं निराकुरुत","वदतु","शृणोतु","स्थापयतु","🕐 वर्तमानकालः","💰 रत्नबाबु धनकोशः","धनशेषः","➕ धनं योजयतु","💸 धनं निष्कासयतु","ध्वनिसहायकः सज्जः","स्वप्रश्नं लिखतु...","समयः","धनकोशः","📹 AR Connect"],
+sat:["🤖 MR AI साहाय्य","आमाक् काथा पुछमे","MR AI रे पुछमे","नावा चैट","मेमोरी मेटाव","राड़","आंजोम","बन्द","🕐 लाइव ओक्तो","💰 रत्नबाबु वालेट","वालेट बैलेंस","➕ पैसा सेलेद","💸 पैसा ओडोक","आवाज साहाय्य तैयार","आमाक् काथा ओल मे...","ओक्तो","वालेट","📹 AR Connect"],
+sd:["🤖 MR AI مددگار","پنهنجو سوال پڇو","MR AI کان پڇو","نئين چيٽ","ميموري ختم ڪريو","ڳالهايو","ٻڌو","روڪيو","🕐 لائيو وقت","💰 رتن بابو والٽ","والٽ بيلنس","➕ پئسا شامل ڪريو","💸 پئسا ڪڍو","وائس مددگار تيار آهي","پنهنجو سوال لکو...","وقت","والٽ","📹 AR Connect"],
+he:["🤖 עוזר MR AI","שאלו אותי שאלה","שאל את MR AI","צ'אט חדש","נקה זיכרון","דבר","האזן","עצור","🕐 זמן נוכחי","💰 ארנק רטנבאבו","יתרת הארנק","➕ הוסף כסף","💸 משיכת כסף","העוזר הקולי מוכן","הקלד את שאלתך...","זמן","ארנק","📹 AR Connect"],
+ur:["🤖 MR AI معاون","اپنا سوال پوچھیں","MR AI سے پوچھیں","نئی چیٹ","میموری صاف کریں","بولیں","سنیں","روکیں","🕐 لائیو وقت","💰 رتن بابو والیٹ","والیٹ بیلنس","➕ رقم شامل کریں","💸 رقم نکالیں","وائس اسسٹنٹ تیار ہے","اپنا سوال لکھیں...","وقت","والیٹ","📹 AR Connect"]
+};
+
+const uiTranslations = Object.fromEntries(
+    Object.entries(uiTranslationRows).map(([lang, values]) => [
+        lang,
+        Object.fromEntries(uiTranslationKeys.map((key, index) => [key, values[index]]))
+    ])
+);
+
+
+
+function openMRTranslator() {
+    const selector = document.getElementById("mrTranslateLanguage");
+    if (!selector) return;
+
+    selector.style.display =
+        selector.style.display === "none" ? "inline-block" : "none";
 }
-document.documentElement.dir = ["ks","sd","ur"].includes(lang) ? "rtl" : "ltr";
 
-document.getElementById("title").innerText=t.title;
-document.getElementById("welcome").innerText=t.welcome;
+async function translateMRAnswer() {
+    const selector = document.getElementById("mrTranslateLanguage");
+    const answer = document.getElementById("answer");
+    const button = document.getElementById("mrTranslateButton");
 
-document.getElementById("navHome").innerText=t.home;
-document.getElementById("navAbout").innerText=t.about;
-document.getElementById("navCalculator").innerText=t.calculator;
-document.getElementById("navContact").innerText=t.contact;
+    if (!selector || !answer || !selector.value) return;
 
-document.getElementById("homeTitle").innerText=t.homeTitle;
-document.getElementById("homeText1").innerText=t.homeText1;
-document.getElementById("homeText2").innerText=t.homeText2;
+    const targetLanguage = selector.value;
+    const originalText = answer.innerText.replace(/^MR AI:\s*/i, "").trim();
 
-document.getElementById("aboutTitle").innerText=t.aboutTitle;
-document.getElementById("aboutText1").innerText=t.aboutText1;
-document.getElementById("aboutText2").innerText=t.aboutText2;
+    if (!originalText || originalText === "Translating... 🌐") {
+        alert("No MR AI answer available.");
+        return;
+    }
 
-document.getElementById("calculatorTitle").innerText=
-t.calculatorTitle;
+    if (button) button.disabled = true;
 
-document.getElementById("contactTitle").innerText=
-t.contactTitle;
+    try {
+        answer.innerText = "MR AI: Translating... 🌐";
 
-document.getElementById("contactText").innerText=
-t.contactText;
+        const response = await fetch(
+            "https://mr-ai-backend-ys4i.onrender.com/api/chat",
+            {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    message:
+                        "Translate the following text into language code " +
+                        targetLanguage +
+                        ". Return only the translation.\n\n" + originalText,
+                    language: targetLanguage,
+                    conversationId: "translation-" + Date.now(),
+                    history: []
+                })
+            }
+        );
 
-document.getElementById("whatsapp").innerText=
-t.whatsapp;
+        const data = await response.json();
 
+        if (!response.ok || !data.success || !data.answer) {
+            throw new Error(data.error || "Translation failed");
+        }
+
+        answer.innerText = "MR AI: " + data.answer.trim();
+
+    } catch (error) {
+        answer.innerText = "MR AI: " + originalText;
+        alert("Translation failed: " + error.message);
+    } finally {
+        if (button) button.disabled = false;
+        selector.style.display = "none";
+        selector.value = "";
+    }
+}
+
+let mrAILanguageRefreshInProgress = false;
+
+async function refreshMRAnswerForLanguage() {
+    if (mrAILanguageRefreshInProgress) return;
+    if (!Array.isArray(mrAIHistory) || mrAIHistory.length < 2) return;
+
+    const lastUser = [...mrAIHistory].reverse().find(x => x.role === "user");
+    const lastAssistant = [...mrAIHistory].reverse().find(x => x.role === "assistant");
+    const answer = document.getElementById("answer");
+    const selector = document.getElementById("language");
+
+    if (!lastUser || !lastAssistant || !answer || !selector) return;
+
+    const displayed = answer.innerText.replace(/^MR AI:\s*/i, "").trim();
+    const previousReply = String(lastAssistant.text || "").replace(/\*\*/g, "").trim();
+
+    // Do not refresh the default greeting or an answer that is not currently displayed.
+    if (!displayed || displayed !== previousReply) return;
+
+    mrAILanguageRefreshInProgress = true;
+
+    try {
+        const previousPairStart = mrAIHistory.lastIndexOf(lastUser);
+        const earlierHistory = mrAIHistory.slice(0, previousPairStart);
+
+        const savedMemory = localStorage.getItem("mrAIPersistentMemory");
+
+        const history = [
+            ...(savedMemory ? [
+                {role: "user", text: "Remember this persistent user information: " + savedMemory},
+                {role: "assistant", text: "I will use this saved information when relevant."}
+            ] : []),
+            ...earlierHistory.slice(-10)
+        ];
+
+        const response = await fetch(
+            "https://mr-ai-backend-ys4i.onrender.com/api/chat",
+            {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    message: lastUser.text,
+                    language: selector.value,
+                    conversationId: mrConversationId,
+                    history
+                })
+            }
+        );
+
+        const data = await response.json();
+        if (!response.ok || !data.success || !data.answer) {
+            throw new Error(data.error || "Language refresh failed");
+        }
+
+        answer.innerText = "MR AI: " + data.answer.trim().replace(/\*\*/g, "");
+        console.log("MR AI answer refreshed in selected language.");
+
+    } catch (error) {
+        console.warn("MR AI language refresh failed:", error);
+    } finally {
+        mrAILanguageRefreshInProgress = false;
+    }
+}
+
+function changeLanguage(){
+    const selector = document.getElementById("language");
+    if (!selector) return;
+
+    const lang = selector.value || "en";
+    const t = translations[lang] || translations.en;
+    const extra = (typeof uiTranslations !== "undefined" && uiTranslations[lang])
+        ? uiTranslations[lang]
+        : {};
+
+    try {
+        localStorage.setItem("rwSelectedLanguage", lang);
+    } catch (error) {
+        console.warn("Language preference could not be saved.");
+    }
+
+    document.documentElement.dir =
+        ["he","ks","sd","ur"].includes(lang) ? "rtl" : "ltr";
+
+    const setText = (id, value) => {
+        const el = document.getElementById(id);
+        if (el && value !== undefined) el.innerText = value;
+    };
+
+    const setPlaceholder = (id, value) => {
+        const el = document.getElementById(id);
+        if (el && value !== undefined) el.placeholder = value;
+    };
+
+    // Main website translations
+    [
+        "title","welcome","homeTitle","homeText1","homeText2",
+        "aboutTitle","aboutText1","aboutText2",
+        "calculatorTitle","contactTitle","contactText","whatsapp"
+    ].forEach(key => setText(key, t[key]));
+
+    setText("navHome", t.home);
+    setText("navAbout", t.about);
+    setText("navCalculator", t.calculator);
+    setText("navContact", t.contact);
+
+    // Additional website UI
+    [
+        "mrAiTitle","mrAiQuestion","askMRButton","newChatButton",
+        "clearMemoryButton","speakButton","listenButton","stopButton",
+        "timeTitle","walletTitle","walletBalanceLabel",
+        "addMoneyButton","withdrawButton","voiceStatus"
+    ].forEach(key => setText(key, extra[key]));
+
+    setPlaceholder("question", extra.questionPlaceholder);
+    const translateDefault = document.querySelector(
+        '#mrTranslateLanguage option[value=""]'
+    );
+    if (translateDefault) {
+        translateDefault.textContent =
+            lang === "he" ? "בחר שפה" : "Select Language";
+    }
+
+    setText("walletMessage",
+        lang === "he" ? "ארנק להדגמה" : "Demo Wallet");
+
+
+    // Navigation labels
+    const navLinks = document.querySelectorAll("nav a");
+    navLinks.forEach(link => {
+        const href = link.getAttribute("href");
+        if (href === "#clock") setTextFromElement(link, extra.navTime);
+        if (href === "#wallet") setTextFromElement(link, extra.navWallet);
+        if (href && href.includes("ar-connect")) {
+            setTextFromElement(link, extra.navARConnect);
+        }
+    });
+
+    // Update date and weekday using the selected language
+    if (typeof updateClock === "function") updateClock();
+
+    // Refresh only the currently displayed MR AI answer.
+    if (typeof refreshMRAnswerForLanguage === "function") {
+        refreshMRAnswerForLanguage();
+    }
+}
+
+function setTextFromElement(element, value) {
+    if (element && value !== undefined) element.innerText = value;
 }
 
 // Restore the visitor's saved language.
