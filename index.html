@@ -475,6 +475,68 @@ body {
     font-size: 13px;
 }
 
+
+/* MR AI CODING STUDIO */
+#mr-coding-studio {
+    text-align: left;
+    margin-top: 18px;
+}
+#mr-coding-studio .code-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 12px 0;
+}
+#mr-coding-studio select,
+#mr-coding-studio button {
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+}
+#mr-coding-studio select {
+    background: #eef2ff;
+    color: #243047;
+}
+#mr-coding-studio button {
+    background: #4f46e5;
+    color: white;
+}
+#mr-coding-studio button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+#mrCodeEditor {
+    width: 100%;
+    min-height: 230px;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #64748b;
+    border-radius: 12px;
+    background: #111827;
+    color: #f9fafb;
+    font: 14px/1.6 monospace;
+    resize: vertical;
+    tab-size: 4;
+}
+#mrCodeOutput {
+    min-height: 75px;
+    max-height: 300px;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: 13px;
+    border-radius: 10px;
+    background: #0f172a;
+    color: #e2e8f0;
+    font: 13px/1.5 monospace;
+}
+#mrCodeStatus {
+    font-size: 13px;
+    margin: 10px 0;
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -606,6 +668,30 @@ body {
 </div>
 
 <!-- TIME -->
+
+
+<div class="card" id="mr-coding-studio">
+    <h2>💻 MR AI Coding Studio</h2>
+    <p>Write and run Python or JavaScript code.</p>
+
+    <label for="mrCodeLanguage"><strong>Programming Language</strong></label>
+    <div class="code-toolbar">
+        <select id="mrCodeLanguage" aria-label="Programming language">
+            <option value="python">Python</option>
+            <option value="javascript">JavaScript</option>
+        </select>
+        <button type="button" id="mrCodeRun" onclick="runMRCode()">▶ Run Code</button>
+        <button type="button" onclick="copyMRCode()">📋 Copy Code</button>
+        <button type="button" onclick="clearMRCode()">🗑 Clear</button>
+    </div>
+
+    <textarea id="mrCodeEditor" spellcheck="false"
+        aria-label="Code editor">print("Hello from MR AI Coding Studio!")</textarea>
+
+    <p id="mrCodeStatus" role="status">Ready to run your code.</p>
+    <h3>Output</h3>
+    <pre id="mrCodeOutput">Your program output will appear here.</pre>
+</div>
 
 <div class="card" id="clock" hidden>
 
@@ -2081,6 +2167,95 @@ if (document.readyState === "loading") {
         });
     });
 })();
+</script>
+
+
+<script>
+async function runMRCode() {
+    const editor = document.getElementById("mrCodeEditor");
+    const language = document.getElementById("mrCodeLanguage").value;
+    const button = document.getElementById("mrCodeRun");
+    const output = document.getElementById("mrCodeOutput");
+    const status = document.getElementById("mrCodeStatus");
+    const code = editor.value;
+
+    if (!code.trim()) {
+        status.textContent = "Please enter some code first.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Running...";
+    status.textContent = "Sending code to the runner...";
+    output.textContent = "";
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25000);
+
+    try {
+        const response = await fetch(
+            "https://mr-ai-backend-ys4i.onrender.com/api/code-test",
+            {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    language: language,
+                    code: code,
+                    stdin: ""
+                }),
+                signal: controller.signal
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Code runner request failed.");
+        }
+
+        const result = [
+            data.output || "",
+            data.error ? "Error:\n" + data.error : ""
+        ].filter(Boolean).join("\n");
+
+        output.textContent = result || "Program finished with no output.";
+        status.textContent = data.success
+            ? "✅ Code executed successfully."
+            : "⚠️ Code execution failed. Check the output.";
+
+    } catch (error) {
+        status.textContent = "❌ Unable to run code.";
+        output.textContent = error.name === "AbortError"
+            ? "Request timed out. Please try again."
+            : error.message;
+    } finally {
+        clearTimeout(timer);
+        button.disabled = false;
+        button.textContent = "▶ Run Code";
+    }
+}
+
+async function copyMRCode() {
+    const editor = document.getElementById("mrCodeEditor");
+    const status = document.getElementById("mrCodeStatus");
+
+    try {
+        await navigator.clipboard.writeText(editor.value);
+        status.textContent = "✅ Code copied.";
+    } catch (error) {
+        editor.select();
+        status.textContent = document.execCommand("copy")
+            ? "✅ Code copied."
+            : "Copy failed. Please select and copy manually.";
+    }
+}
+
+function clearMRCode() {
+    document.getElementById("mrCodeEditor").value = "";
+    document.getElementById("mrCodeOutput").textContent =
+        "Your program output will appear here.";
+    document.getElementById("mrCodeStatus").textContent = "Editor cleared.";
+}
 </script>
 
 </body>
