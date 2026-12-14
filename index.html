@@ -1394,7 +1394,7 @@ function handleMRImageUpload(input) {
 
     mrAIImageData = null;
 
-    previewImg.src = "";
+    previewImg.src = URL.createObjectURL(file);
     previewImg.style.display = "block";
     preview.removeAttribute("hidden");
     preview.style.setProperty("display", "block", "important");
@@ -1403,7 +1403,6 @@ function handleMRImageUpload(input) {
 
     reader.onload = function(event) {
         const dataUrl = event.target.result;
-        previewImg.src = dataUrl;
         previewImg.style.display = "block";
         mrAIImageData = {
             mimeType: file.type,
