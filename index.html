@@ -1406,7 +1406,12 @@ function handleMRImageUpload(input) {
         };
 
         previewImg.onerror = function() {
-            alert("ఫోటో preview చూపించడం సాధ్యం కాలేదు.");
+            alert("Image load failed: " + file.type + " | " + file.size + " bytes");
+        };
+
+        previewImg.onload = function() {
+            alert("Image loaded successfully: " + previewImg.naturalWidth + " x " + previewImg.naturalHeight);
+            previewImg.style.display = "block";
         };
 
         previewImg.src = dataUrl;
