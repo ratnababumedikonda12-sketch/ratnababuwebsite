@@ -802,7 +802,7 @@ body {
     accept="image/jpeg,image/png,image/webp"
     onchange="handleMRImageUpload(this)"
     style="display:block;margin-top:10px;max-width:100%;">
-  <div id="mrAIImagePreview" style="display:none;margin-top:12px;">
+  <div id="mrAIImagePreview" style="display:block !important;margin-top:12px;">
     <img id="mrAIImagePreviewImg" alt="Image preview"
       style="max-width:220px;max-height:220px;border-radius:12px;display:block;">
     <button type="button" onclick="clearMRImage()">❌ Remove Image</button>
@@ -1394,7 +1394,7 @@ function handleMRImageUpload(input) {
 
     mrAIImageData = null;
 
-    previewImg.src = URL.createObjectURL(file);
+    previewImg.src = "";
     previewImg.style.display = "block";
     preview.removeAttribute("hidden");
     preview.style.setProperty("display", "block", "important");
@@ -1403,6 +1403,8 @@ function handleMRImageUpload(input) {
 
     reader.onload = function(event) {
         const dataUrl = event.target.result;
+        previewImg.src = dataUrl;
+        previewImg.style.display = "block";
         mrAIImageData = {
             mimeType: file.type,
             data: dataUrl.split(",")[1]
