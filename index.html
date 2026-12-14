@@ -1511,7 +1511,6 @@ async function askAI(){
 
         renderMRAnswerWithCodeBlocks(reply.replace(/\*\*/g, ""));
         input.value = "";
-        clearMRImage();
 
     } catch(error) {
         console.error("MR AI Error:", error);
