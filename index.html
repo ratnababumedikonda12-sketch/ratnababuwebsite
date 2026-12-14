@@ -1378,16 +1378,25 @@ function handleMRImageUpload(input) {
     const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
 
     if (!allowedTypes.includes(file.type)) {
-        alert("Please select a JPG, PNG, or WebP image.");
+        alert("JPG, PNG లేదా WebP ఫోటో మాత్రమే ఎంచుకోండి.");
         input.value = "";
         return;
     }
 
     if (file.size > 4 * 1024 * 1024) {
-        alert("Image must be smaller than 4 MB.");
+        alert("ఫోటో 4 MB కంటే తక్కువ ఉండాలి.");
         input.value = "";
         return;
     }
+
+    const preview = document.getElementById("mrAIImagePreview");
+    const previewImg = document.getElementById("mrAIImagePreviewImg");
+
+    mrAIImageData = null;
+
+    previewImg.src = URL.createObjectURL(file);
+    previewImg.style.display = "block";
+    preview.style.display = "block";
 
     const reader = new FileReader();
 
@@ -1397,14 +1406,11 @@ function handleMRImageUpload(input) {
             mimeType: file.type,
             data: dataUrl.split(",")[1]
         };
-
-        document.getElementById("mrAIImagePreviewImg").src = dataUrl;
-        document.getElementById("mrAIImagePreview").style.display = "block";
     };
 
     reader.onerror = function() {
-        alert("Could not read this image. Please try again.");
-        input.value = "";
+        alert("ఫోటో చదవడం సాధ్యం కాలేదు. మళ్లీ ప్రయత్నించండి.");
+        clearMRImage();
     };
 
     reader.readAsDataURL(file);
