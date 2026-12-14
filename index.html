@@ -607,6 +607,112 @@ body {
 }
 </style>
 
+<style>
+/* MR AI PROFESSIONAL UPGRADE V1 */
+
+#mr-ai {
+  background: linear-gradient(145deg,#ffffff,#f1f5ff) !important;
+  border: 1px solid #dce5f5 !important;
+  border-radius: 22px !important;
+  padding: 24px !important;
+  box-shadow: 0 12px 35px rgba(40,60,120,.10) !important;
+  max-width: 850px;
+  margin: 30px auto !important;
+}
+
+#mr-ai h2 {
+  color: #4338ca !important;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+#mrAiQuestion {
+  color: #64748b;
+}
+
+#mr-ai #question {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 110px;
+  resize: vertical;
+  border: 2px solid #dbe4f5 !important;
+  border-radius: 16px !important;
+  padding: 16px !important;
+  background: white !important;
+  color: #243047 !important;
+  font-size: 16px;
+  outline: none;
+}
+
+#mr-ai #question:focus {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 4px rgba(99,102,241,.10);
+}
+
+#mr-ai button {
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 11px 16px !important;
+  margin: 5px 3px !important;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+#askMRButton {
+  background: linear-gradient(120deg,#4f46e5,#7c3aed) !important;
+  color: white !important;
+}
+
+#newChatButton {
+  background: #e0e7ff !important;
+  color: #3730a3 !important;
+}
+
+#clearMemoryButton {
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+}
+
+#speakButton,#listenButton,#stopButton,#mrTranslateButton {
+  background: #e0f2fe !important;
+  color: #075985 !important;
+}
+
+#mr-ai button:hover {
+  transform: translateY(-2px);
+  filter: brightness(.97);
+}
+
+#mr-ai #answer {
+  background: white !important;
+  border: 1px solid #dbe4f5 !important;
+  border-radius: 16px !important;
+  padding: 20px !important;
+  margin-top: 20px !important;
+  min-height: 100px;
+  color: #243047 !important;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+#mr-ai #voiceStatus {
+  color: #059669 !important;
+  font-weight: 600;
+}
+
+@media(max-width:600px) {
+  #mr-ai {
+    padding: 16px !important;
+    margin: 16px auto !important;
+  }
+
+  #mr-ai button {
+    padding: 10px 12px !important;
+    font-size: 13px;
+  }
+}
+</style>
 </head>
 
 <body>
@@ -655,6 +761,7 @@ body {
 <a href="#wallet">Wallet</a>
 <a href="#calculator" id="navCalculator">Calculator</a>
 <a href="#contact" id="navContact">Contact</a>
+<a href="#history" id="navHistory">📜 History</a>
 <a href="https://ar-connect.onrender.com/meeting.html" target="_blank" rel="noopener noreferrer">📹 AR Connect</a>
 </nav>
 
@@ -686,6 +793,23 @@ body {
 
 
 <textarea id="question" rows="3" placeholder="Type your question... (Enter = Send)"></textarea>
+
+<div style="margin:12px 0;padding:12px;border:1px dashed #8b9bb8;border-radius:12px;">
+  <label for="mrAIImageInput" style="cursor:pointer;font-weight:bold;">
+    📷 Upload Image
+  </label>
+  <input type="file" id="mrAIImageInput"
+    accept="image/jpeg,image/png,image/webp"
+    onchange="handleMRImageUpload(this)"
+    style="display:block;margin-top:10px;max-width:100%;">
+  <div id="mrAIImagePreview" style="display:none;margin-top:12px;">
+    <img id="mrAIImagePreviewImg" alt="Image preview"
+      style="max-width:220px;max-height:220px;border-radius:12px;display:block;">
+    <button type="button" onclick="clearMRImage()">❌ Remove Image</button>
+  </div>
+  <small>JPG, PNG, WebP — Maximum 4 MB</small>
+</div>
+
 <br>
 <button id="askMRButton" onclick="askAI()">Ask MR AI</button>
 <button id="newChatButton" onclick="newMRChat()">🆕 New Chat</button>
@@ -860,6 +984,31 @@ Contact Me on WhatsApp
 
 </div>
 
+
+
+<!-- HISTORY DASHBOARD -->
+<div class="card" id="history" hidden>
+  <h2>📜 History Dashboard</h2>
+  <p>మీ MR AI Chats మరియు Coding Studio కార్యకలాపాలు ఇక్కడ కనిపిస్తాయి.</p>
+
+  <input
+    type="search"
+    id="historySearch"
+    placeholder="🔍 Search history..."
+    oninput="renderRWHistory()"
+    style="width:100%;padding:12px;margin:10px 0;"
+  >
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;">
+    <button type="button" onclick="filterRWHistory('all')">All History</button>
+    <button type="button" onclick="filterRWHistory('chat')">MR AI Chats</button>
+    <button type="button" onclick="filterRWHistory('code')">Coding Studio</button>
+  </div>
+
+  <div id="historyList" aria-live="polite">
+    Your saved history will appear here.
+  </div>
+</div>
 
 <footer class="site-footer">
   <strong>RW | Ratnababu World</strong>
@@ -1220,10 +1369,58 @@ function renderMRAnswerWithCodeBlocks(reply) {
     }
 }
 
+let mrAIImageData = null;
+
+function handleMRImageUpload(input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+    if (!allowedTypes.includes(file.type)) {
+        alert("Please select a JPG, PNG, or WebP image.");
+        input.value = "";
+        return;
+    }
+
+    if (file.size > 4 * 1024 * 1024) {
+        alert("Image must be smaller than 4 MB.");
+        input.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+        const dataUrl = event.target.result;
+        mrAIImageData = {
+            mimeType: file.type,
+            data: dataUrl.split(",")[1]
+        };
+
+        document.getElementById("mrAIImagePreviewImg").src = dataUrl;
+        document.getElementById("mrAIImagePreview").style.display = "block";
+    };
+
+    reader.onerror = function() {
+        alert("Could not read this image. Please try again.");
+        input.value = "";
+    };
+
+    reader.readAsDataURL(file);
+}
+
+function clearMRImage() {
+    mrAIImageData = null;
+    document.getElementById("mrAIImageInput").value = "";
+    document.getElementById("mrAIImagePreviewImg").src = "";
+    document.getElementById("mrAIImagePreview").style.display = "none";
+}
+
 async function askAI(){
     const input = document.getElementById("question");
     const answer = document.getElementById("answer");
-    const question = input.value.trim();
+    const question = input.value.trim() || (mrAIImageData ? "Please describe this image." : "");
     if (!question) {
 
         answer.innerText = "MR AI: దయచేసి మీ ప్రశ్న టైప్ చేయండి. 😊";
@@ -1253,6 +1450,7 @@ async function askAI(){
                 },
                 body: JSON.stringify({
                     message: question,
+                    image: mrAIImageData,
                     language: document.getElementById("language").value,
                     conversationId: mrConversationId,
                     history: [
@@ -1292,6 +1490,7 @@ async function askAI(){
 
         renderMRAnswerWithCodeBlocks(reply.replace(/\*\*/g, ""));
         input.value = "";
+        clearMRImage();
 
     } catch(error) {
         console.error("MR AI Error:", error);
@@ -1301,6 +1500,8 @@ async function askAI(){
 
 /* New Chat: preserve personal memory */
 function newMRChat(){
+    archiveMRChat();
+
     mrAIHistory = [];
     mrConversationId = createMRConversationId();
 
@@ -2199,10 +2400,10 @@ if (document.readyState === "loading") {
 <script>
 // RW SECTION BUTTON TOGGLE V2
 (function () {
-    const ids = ["clock", "wallet", "calculator"];
+    const ids = ["clock", "wallet", "calculator", "history"];
 
     document.querySelectorAll(
-        'nav a[href="#clock"], nav a[href="#wallet"], nav a[href="#calculator"]'
+        'nav a[href="#clock"], nav a[href="#wallet"], nav a[href="#calculator"], nav a[href="#history"]'
     ).forEach(function (link) {
         link.addEventListener("click", function (event) {
             event.preventDefault();
@@ -2230,6 +2431,137 @@ if (document.readyState === "loading") {
 })();
 </script>
 
+
+
+<script>
+// RW HISTORY DASHBOARD
+const RW_HISTORY_KEY = "rwHistoryArchive";
+let rwHistoryFilter = "all";
+
+function getRWHistory() {
+    try {
+        const data = JSON.parse(localStorage.getItem(RW_HISTORY_KEY) || "[]");
+        return Array.isArray(data) ? data : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function saveRWHistory(items) {
+    try {
+        localStorage.setItem(RW_HISTORY_KEY, JSON.stringify(items));
+        return true;
+    } catch (e) {
+        console.warn("History storage failed:", e);
+        return false;
+    }
+}
+
+function archiveMRChat() {
+    if (!Array.isArray(mrAIHistory) || !mrAIHistory.length) return;
+
+    const items = getRWHistory();
+
+    items.unshift({
+        id: "chat-" + Date.now(),
+        type: "chat",
+        title: (mrAIHistory.find(m => m.role === "user") || {}).text || "MR AI Chat",
+        createdAt: new Date().toISOString(),
+        messages: mrAIHistory.map(m => ({role: m.role, text: m.text}))
+    });
+
+    if (!saveRWHistory(items)) {
+        alert("History save కాలేదు. Browser storage నిండిపోయి ఉండవచ్చు.");
+    }
+}
+
+function saveRWCodeHistory(language, code, output, status) {
+    const items = getRWHistory();
+
+    items.unshift({
+        id: "code-" + Date.now(),
+        type: "code",
+        language: language,
+        code: code,
+        output: output,
+        status: status,
+        createdAt: new Date().toISOString()
+    });
+
+    if (!saveRWHistory(items)) {
+        console.warn("Coding history could not be saved.");
+    }
+}
+
+function filterRWHistory(type) {
+    rwHistoryFilter = type;
+    renderRWHistory();
+}
+
+function deleteRWHistory(id) {
+    if (!confirm("ఈ History record తొలగించాలా?")) return;
+    saveRWHistory(getRWHistory().filter(item => item.id !== id));
+    renderRWHistory();
+}
+
+function renderRWHistory() {
+    const list = document.getElementById("historyList");
+    if (!list) return;
+
+    const query = (document.getElementById("historySearch")?.value || "").toLowerCase();
+    const items = getRWHistory().filter(item => {
+        const matchesType = rwHistoryFilter === "all" || item.type === rwHistoryFilter;
+        const text = JSON.stringify(item).toLowerCase();
+        return matchesType && text.includes(query);
+    });
+
+    list.replaceChildren();
+
+    if (!items.length) {
+        list.textContent = "ఇంకా History లేదు.";
+        return;
+    }
+
+    items.forEach(item => {
+        const card = document.createElement("div");
+        card.style.cssText = "border:1px solid #d8deea;border-radius:12px;padding:12px;margin:10px 0;";
+
+        const title = document.createElement("h3");
+        title.textContent = item.type === "chat" ? "💬 " + item.title : "💻 " + item.language + " Code";
+        card.appendChild(title);
+
+        const date = document.createElement("small");
+        date.textContent = new Date(item.createdAt).toLocaleString();
+        card.appendChild(date);
+
+        if (item.type === "chat") {
+            (item.messages || []).forEach(message => {
+                const line = document.createElement("p");
+                line.textContent = (message.role === "user" ? "You: " : "MR AI: ") + message.text;
+                card.appendChild(line);
+            });
+        } else {
+            const code = document.createElement("pre");
+            code.textContent = item.code || "";
+            card.appendChild(code);
+
+            const output = document.createElement("pre");
+            output.textContent = "Output: " + (item.output || "");
+            card.appendChild(output);
+        }
+
+        const del = document.createElement("button");
+        del.textContent = "🗑 Delete";
+        del.type = "button";
+        del.addEventListener("click", () => deleteRWHistory(item.id));
+        card.appendChild(del);
+
+        list.appendChild(card);
+    });
+}
+
+document.addEventListener("DOMContentLoaded", renderRWHistory);
+</script>
 
 <script>
 async function runMRCode() {
@@ -2290,6 +2622,12 @@ async function runMRCode() {
             ? "Request timed out. Please try again."
             : error.message;
     } finally {
+        saveRWCodeHistory(
+            language,
+            code,
+            output.textContent,
+            status.textContent
+        );
         clearTimeout(timer);
         button.disabled = false;
         button.textContent = "▶ Run Code";
@@ -2664,5 +3002,157 @@ select:focus-visible {
 
 /* ===== END RW INTERNATIONAL DESIGN V2 ===== */
 
+
+
+/* ===== MR AI PROFESSIONAL UI V2 ===== */
+
+#mr-ai {
+    border: 1px solid #c7d2fe !important;
+    border-radius: 24px !important;
+    padding: 25px !important;
+    background: linear-gradient(145deg,#ffffff,#f1f5ff,#f5f0ff) !important;
+    box-shadow: 0 18px 50px rgba(79,70,229,.13) !important;
+}
+
+#mr-ai h2 {
+    font-size: 25px;
+    font-weight: 850;
+    color: #4338ca;
+    margin-bottom: 10px;
+}
+
+#mr-ai #mrAiQuestion {
+    color: #64748b;
+    font-size: 14px;
+}
+
+#mr-ai #question {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 115px;
+    padding: 16px;
+    border: 1px solid #c7d2fe;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #1e293b;
+    outline: none;
+    resize: vertical;
+    transition: .25s;
+}
+
+#mr-ai #question:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99,102,241,.12);
+}
+
+#mr-ai button {
+    border: none;
+    border-radius: 12px;
+    padding: 11px 16px;
+    margin: 5px 3px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+}
+
+#mr-ai button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(79,70,229,.15);
+}
+
+#askMRButton {
+    color: white;
+    background: linear-gradient(110deg,#4f46e5,#7c3aed);
+}
+
+#newChatButton {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+#clearMemoryButton {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+#speakButton {
+    background: #dcfce7;
+    color: #166534;
+}
+
+#listenButton {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+#stopButton {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+#mrTranslateButton {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+#mr-ai #answer {
+    min-height: 75px;
+    margin-top: 18px;
+    padding: 20px;
+    border: 1px solid #dbe4ff;
+    border-radius: 18px;
+    background: #ffffff;
+    color: #243047;
+    line-height: 1.85;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: left;
+    box-shadow: 0 5px 18px rgba(79,70,229,.06);
+}
+
+#mr-ai #voiceStatus {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 13px;
+    border-radius: 20px;
+    background: #e0f2fe;
+    color: #075985;
+    font-size: 13px;
+}
+
+#mr-ai select {
+    max-width: 100%;
+    border: 1px solid #c7d2fe;
+    border-radius: 10px;
+    background: white;
+    color: #334155;
+}
+
+@media(max-width:600px) {
+    #mr-ai {
+        padding: 17px !important;
+        border-radius: 19px !important;
+    }
+
+    #mr-ai h2 {
+        font-size: 21px;
+    }
+
+    #mr-ai button {
+        padding: 11px 12px;
+        font-size: 13px;
+    }
+
+    #mr-ai #answer {
+        padding: 15px;
+    }
+}
+
+/* ===== END MR AI PROFESSIONAL UI V2 ===== */
+
+
 </style>
+
+
+
 
