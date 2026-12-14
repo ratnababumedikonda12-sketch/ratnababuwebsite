@@ -1393,9 +1393,6 @@ function handleMRImageUpload(input) {
     const previewImg = document.getElementById("mrAIImagePreviewImg");
 
     mrAIImageData = null;
-
-    previewImg.src = URL.createObjectURL(file);
-    previewImg.style.display = "block";
     preview.removeAttribute("hidden");
     preview.style.setProperty("display", "block", "important");
 
@@ -1403,7 +1400,17 @@ function handleMRImageUpload(input) {
 
     reader.onload = function(event) {
         const dataUrl = event.target.result;
-        previewImg.style.display = "block";
+
+        previewImg.onload = function() {
+            previewImg.style.display = "block";
+        };
+
+        previewImg.onerror = function() {
+            alert("ఫోటో preview చూపించడం సాధ్యం కాలేదు.");
+        };
+
+        previewImg.src = dataUrl;
+
         mrAIImageData = {
             mimeType: file.type,
             data: dataUrl.split(",")[1]
