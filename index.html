@@ -1396,7 +1396,8 @@ function handleMRImageUpload(input) {
 
     previewImg.src = URL.createObjectURL(file);
     previewImg.style.display = "block";
-    preview.style.display = "block";
+    preview.removeAttribute("hidden");
+    preview.style.setProperty("display", "block", "important");
 
     const reader = new FileReader();
 
