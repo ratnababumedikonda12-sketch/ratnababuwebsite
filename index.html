@@ -433,6 +433,7 @@ body {
 /* END RW INTERNATIONAL DESIGN V1 */
 
 
+
 /* MR AI individual code copy buttons */
 .mr-code-block {
     margin: 14px 0;
@@ -539,12 +540,6 @@ body {
 
 
 /* MR AI IMAGE PREVIEW PERSISTENT FIX */
-#mr-ai #mrAIImagePreview {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    margin-top: 12px !important;
-}
 #mr-ai #mrAIImagePreviewImg {
     display: block !important;
     max-width: 220px !important;
@@ -727,10 +722,94 @@ body {
     font-size: 13px;
   }
 }
+
+/* RW GLOBAL LOGIN GATE */
+#mrAuthPanel {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg,#eef4ff,#f5f0ff,#eafaff);
+}
+body.rw-locked > :not(#mrAuthPanel) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+body.rw-locked > #mrAuthPanel {
+  display: flex !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+#mrAuthPanel * { visibility: visible; }
+#mrAuthPanel .rw-login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px 22px;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 15px 45px rgba(50,60,120,.16);
+}
+#mrAuthPanel input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 11px;
+  font-size: 16px;
+}
+#mrAuthPanel button { margin: 7px 3px; }
+
 </style>
 </head>
 
-<body>
+
+<body class="rw-locked">
+
+<div id="mrAuthPanel">
+  <div class="rw-login-card">
+    <div class="logo">RW</div>
+    <h2>Ratnababu World</h2>
+    <h3>Website Login</h3>
+
+    <input id="mrEmail" type="email"
+      placeholder="Email Address" autocomplete="username">
+
+    <input id="mrPassword" type="password"
+      placeholder="Password" autocomplete="current-password">
+
+    <button type="button"
+      onclick="document.getElementById('mrPassword').type =
+      document.getElementById('mrPassword').type === 'password'
+      ? 'text' : 'password'">
+      Show / Hide Password
+    </button>
+
+    <br>
+    <button type="button" onclick="mrPasswordLogin()">
+      Login
+    </button>
+
+    <br>
+    <button type="button" onclick="mrForgotPassword()">
+      Forgot Password?
+    </button>
+
+    <div id="mrPasswordResetPanel" style="display:none">
+      <input id="mrOTP" placeholder="Email OTP">
+      <input id="mrNewPassword" type="password"
+        placeholder="New Password">
+      <button type="button" onclick="mrResetPassword()">
+        Reset Password
+      </button>
+    </div>
+
+    <p id="mrAuthStatus">Please login to continue.</p>
+  </div>
+</div>
+
 
 <div class="banner">
 
@@ -817,7 +896,7 @@ body {
     accept="image/jpeg,image/png,image/webp"
     onchange="handleMRImageUpload(this)"
     style="display:block;margin-top:10px;max-width:100%;">
-  <div id="mrAIImagePreview" style="display:block !important;margin-top:12px;">
+  <div id="mrAIImagePreview" style="display:none;margin-top:12px;">
     <img id="mrAIImagePreviewImg" alt="Image preview"
       style="max-width:220px;max-height:220px;border-radius:12px;display:block;">
     <button type="button" onclick="clearMRImage()">❌ Remove Image</button>
@@ -834,33 +913,32 @@ body {
 <button id="listenButton" onclick="speakMRAnswer()">🔊 Listen</button>
 <button id="stopButton" onclick="stopMRVoice()">⏹ Stop</button>
 <button id="mrTranslateButton" onclick="openMRTranslator()">🌐 Translate</button>
-<select id="mrTranslateLanguage" onchange="translateMRAnswer()" style="display:none;margin:8px;padding:8px;border-radius:8px;">
-<option value="">Select Language</option>
-<option value="te">తెలుగు</option>
-<option value="en">English</option>
-<option value="hi">हिन्दी</option>
-<option value="ta">தமிழ்</option>
-<option value="kn">ಕನ್ನಡ</option>
-<option value="ml">മലയാളം</option>
-<option value="mr">मराठी</option>
-<option value="bn">বাংলা</option>
-<option value="as">অসমীয়া</option>
-<option value="brx">बोडो</option>
-<option value="doi">डोगरी</option>
-<option value="gu">ગુજરાતી</option>
-<option value="ks">کٲشُر</option>
-<option value="kok">कोंकणी</option>
-<option value="mai">मैथिली</option>
-<option value="mni">মণিপুরী</option>
-<option value="ne">नेपाली</option>
-<option value="or">ଓଡ଼ିଆ</option>
-<option value="pa">ਪੰਜਾਬੀ</option>
-<option value="sa">संस्कृतम्</option>
-<option value="sat">ᱥᱟᱱᱛᱟᱲᱤ</option>
-<option value="sd">سنڌي</option>
-<option value="ur">اردو</option>
 
-<option value="he">עברית (Hebrew)</option></select>
+<div id="mrWorldTranslator" style="display:none;margin:15px 0;padding:15px;border:1px solid #ccd6e5;border-radius:14px;background:#f7faff;color:#172033;">
+<h3>🌍 Universal Translator</h3>
+<p>Indian Languages + World Languages</p>
+
+<label for="mrWorldSource">From / మూల భాష</label>
+<select id="mrWorldSource" style="width:100%;padding:10px;margin:6px 0;"></select>
+
+<button type="button" onclick="swapMRWorldLanguages()">⇅ Swap Languages</button>
+
+<label for="mrWorldTarget">To / అనువాద భాష</label>
+<select id="mrWorldTarget" style="width:100%;padding:10px;margin:6px 0;"></select>
+
+<textarea id="mrWorldInput" rows="4" placeholder="Type or speak your text here..." style="width:100%;padding:10px;margin:8px 0;box-sizing:border-box;"></textarea>
+
+<div style="display:flex;flex-wrap:wrap;gap:8px;">
+<button type="button" id="mrWorldTranslateButton" onclick="translateMRWorldText()">🌐 Translate</button>
+<button type="button" onclick="startMRWorldVoice()">🎤 Speak</button>
+<button type="button" onclick="stopMRWorldVoice()">⏹ Stop</button>
+<button type="button" onclick="speakMRWorldOutput()">🔊 Listen</button>
+</div>
+
+<p id="mrWorldStatus" aria-live="polite">Translator ready.</p>
+<div id="mrWorldOutput" style="padding:12px;background:white;border-radius:10px;min-height:45px;white-space:pre-wrap;"></div>
+</div>
+
 </div>
 
 <div id="answer">MR AI: నమస్కారం! నన్ను ఏదైనా అడగండి. 😊</div>
@@ -1387,7 +1465,6 @@ function renderMRAnswerWithCodeBlocks(reply) {
 let mrAIImageData = null;
 
 function handleMRImageUpload(input) {
-    alert("MR AI Upload function started!");
     const file = input.files && input.files[0];
     if (!file) return;
 
@@ -1409,27 +1486,12 @@ function handleMRImageUpload(input) {
     const previewImg = document.getElementById("mrAIImagePreviewImg");
 
     mrAIImageData = null;
-    preview.removeAttribute("hidden");
-    preview.style.setProperty("display", "block", "important");
+    preview.style.display = "block";
 
     const reader = new FileReader();
 
     reader.onload = function(event) {
         const dataUrl = event.target.result;
-
-        previewImg.onload = function() {
-            previewImg.style.display = "block";
-        };
-
-        previewImg.onerror = function() {
-            alert("Image load failed: " + file.type + " | " + file.size + " bytes");
-        };
-
-        previewImg.onload = function() {
-            alert("Image loaded successfully: " + previewImg.naturalWidth + " x " + previewImg.naturalHeight);
-            previewImg.style.display = "block";
-        };
-
         previewImg.src = dataUrl;
 
         mrAIImageData = {
@@ -1439,7 +1501,7 @@ function handleMRImageUpload(input) {
     };
 
     reader.onerror = function() {
-        alert("ఫోటో చదవడం సాధ్యం కాలేదు. మళ్లీ ప్రయత్నించండి.");
+        alert("ఫోటో చదవడం సాధ్యం కాలేదు.");
         clearMRImage();
     };
 
@@ -1474,7 +1536,14 @@ async function askAI(){
     answer.innerText = "MR AI: సమాధానం సిద్ధం చేస్తున్నాను... 🤖";
 
     try {
-        
+                const { data: sessionData, error: sessionError } =
+            await mrSupabase.auth.getSession();
+
+        if (sessionError || !sessionData.session) {
+            throw new Error("Please login to MR AI first.");
+        }
+
+        const accessToken = sessionData.session.access_token;
 
         const response = await fetch(
             "https://mr-ai-backend-ys4i.onrender.com/api/chat",
@@ -1482,7 +1551,7 @@ async function askAI(){
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    
+                    "Authorization": "Bearer " + accessToken
                 },
                 body: JSON.stringify({
                     message: question,
@@ -1583,50 +1652,42 @@ async function clearMRMemory(){
     }
 }
 
-/* MR AI 3.0 - Voice Assistant */
+/* MR AI 4.0 - HANDS FREE VOICE ASSISTANT */
 
 let mrRecognition = null;
+let mrHandsFree = false;
+let mrIsSpeaking = false;
+let mrIsProcessing = false;
+let mrRestartTimer = null;
 
 function getMRVoiceLanguage(){
     const lang = document.getElementById("language").value;
     const map = {
-        te:"te-IN",
-        en:"en-IN",
-        hi:"hi-IN",
-        ta:"ta-IN",
-        kn:"kn-IN",
-        ml:"ml-IN",
-        mr:"mr-IN",
-        bn:"bn-IN",
-        as:"as-IN",
-        brx:"brx-IN",
-        doi:"doi-IN",
-        gu:"gu-IN",
-        ks:"ks-IN",
-        kok:"kok-IN",
-        mai:"mai-IN",
-        mni:"mni-IN",
-        ne:"ne-NP",
-        or:"or-IN",
-        pa:"pa-IN",
-        sa:"sa-IN",
-        sat:"sat-IN",
-        sd:"sd-IN",
-        ur:"ur-IN"
+        te:"te-IN", en:"en-IN", hi:"hi-IN",
+        ta:"ta-IN", kn:"kn-IN", ml:"ml-IN",
+        mr:"mr-IN", bn:"bn-IN"
     };
     return map[lang] || "en-IN";
 }
 
 function startMRVoice(){
+    stopMRWorldVoice();
     const SpeechRecognition =
-        window.SpeechRecognition ||
-        window.webkitSpeechRecognition;
+        window.SpeechRecognition || window.webkitSpeechRecognition;
 
     if(!SpeechRecognition){
         document.getElementById("voiceStatus").innerText =
-        "Voice recognition is not supported in this browser.";
+            "ఈ బ్రౌజర్ Voice Recognitionకు మద్దతు ఇవ్వదు.";
         return;
     }
+
+    mrHandsFree = true;
+
+    if(mrRecognition){
+        try { mrRecognition.abort(); } catch(e){}
+    }
+
+    clearTimeout(mrRestartTimer);
 
     mrRecognition = new SpeechRecognition();
     mrRecognition.lang = getMRVoiceLanguage();
@@ -1634,62 +1695,127 @@ function startMRVoice(){
     mrRecognition.interimResults = false;
 
     mrRecognition.onstart = function(){
-        document.getElementById("voiceStatus").innerText =
-        "🎤 Listening...";
+        if(mrHandsFree){
+            document.getElementById("voiceStatus").innerText =
+                "🎤 MR AI వింటోంది... మాట్లాడండి";
+        }
     };
 
-    mrRecognition.onresult = function(event){
-        const text = event.results[0][0].transcript;
+    mrRecognition.onresult = async function(event){
+        const text = event.results[0][0].transcript.trim();
+
+        if(!text || !mrHandsFree) return;
+
+        mrIsProcessing = true;
+        clearTimeout(mrRestartTimer);
 
         document.getElementById("question").value = text;
-
         document.getElementById("voiceStatus").innerText =
-        "You said: " + text;
+            "మీరు చెప్పారు: " + text;
 
-        askAI();
+        try {
+            await askAI();
+        } finally {
+            mrIsProcessing = false;
+        }
+
+        if(mrHandsFree){
+            speakMRAnswer(true);
+        }
     };
 
     mrRecognition.onerror = function(event){
         document.getElementById("voiceStatus").innerText =
-        "Voice error: " + event.error;
-    };
+            "Voice: " + event.error;
 
-    mrRecognition.onend = function(){
-        if(document.getElementById("voiceStatus").innerText ===
-        "🎤 Listening..."){
-            document.getElementById("voiceStatus").innerText =
-            "Listening stopped.";
+        if(mrHandsFree && event.error !== "not-allowed"){
+            scheduleMRListening(1200);
+        } else if(event.error === "not-allowed"){
+            mrHandsFree = false;
         }
     };
 
-    mrRecognition.start();
+    mrRecognition.onend = function(){
+        if(mrHandsFree && !mrIsSpeaking && !mrIsProcessing){
+            scheduleMRListening(700);
+        }
+    };
+
+    try{
+        mrRecognition.start();
+    }catch(e){
+        scheduleMRListening(1000);
+    }
 }
 
-function speakMRAnswer(){
+function scheduleMRListening(delay = 700){
+    clearTimeout(mrRestartTimer);
+
+    if(!mrHandsFree || mrIsSpeaking || mrIsProcessing) return;
+
+    mrRestartTimer = setTimeout(() => {
+        if(mrHandsFree && !mrIsSpeaking && !mrIsProcessing){
+            try{
+                mrRecognition.start();
+            }catch(e){
+                scheduleMRListening(1200);
+            }
+        }
+    }, delay);
+}
+
+function speakMRAnswer(autoRestart = false){
     if(!("speechSynthesis" in window)){
         document.getElementById("voiceStatus").innerText =
-        "Voice output is not supported.";
+            "Voice output is not supported.";
         return;
     }
 
-    const text = document.getElementById("answer").innerText
-        .replace(/^MR AI:\s*/, "");
+    const answer = document.getElementById("answer");
 
-    if(!text.trim()) return;
+    const text = answer.innerText.replace(/^MR AI:\s*/, "").trim();
+
+    if(!text || text.includes("సమాధానం సిద్ధం చేస్తున్నాను")) return;
 
     window.speechSynthesis.cancel();
+    clearTimeout(mrRestartTimer);
 
     const speech = new SpeechSynthesisUtterance(text);
     speech.lang = getMRVoiceLanguage();
-    speech.rate = 0.9;
+    speech.rate = 0.95;
     speech.pitch = 1;
+
+    mrIsSpeaking = true;
+
+    speech.onend = function(){
+        mrIsSpeaking = false;
+
+        if(mrHandsFree){
+            document.getElementById("voiceStatus").innerText =
+                "🎤 మళ్లీ వింటున్నాను...";
+
+            scheduleMRListening(700);
+        }
+    };
+
+    speech.onerror = function(){
+        mrIsSpeaking = false;
+        if(mrHandsFree) scheduleMRListening(1000);
+    };
 
     window.speechSynthesis.speak(speech);
 }
 
 function stopMRVoice(){
+    mrHandsFree = false;
+    mrIsSpeaking = false;
+    mrIsProcessing = false;
+
+    clearTimeout(mrRestartTimer);
+
     if(mrRecognition){
-        mrRecognition.stop();
+        try { mrRecognition.abort(); } catch(e){}
+        mrRecognition = null;
     }
 
     if("speechSynthesis" in window){
@@ -1697,8 +1823,9 @@ function stopMRVoice(){
     }
 
     document.getElementById("voiceStatus").innerText =
-    "Voice stopped.";
+        "⏹ MR AI Voice Assistant ఆగిపోయింది.";
 }
+
 
 /* Eight-language translation system */
 const translations={
@@ -2190,67 +2317,244 @@ const uiTranslations = Object.fromEntries(
 
 
 
-function openMRTranslator() {
-    const selector = document.getElementById("mrTranslateLanguage");
-    if (!selector) return;
 
-    selector.style.display =
-        selector.style.display === "none" ? "inline-block" : "none";
+const mrWorldLanguages = [
+["auto","🌐 Auto Detect"],
+["te","తెలుగు"],["en","English"],["hi","हिन्दी"],["ta","தமிழ்"],
+["kn","ಕನ್ನಡ"],["ml","മലയാളം"],["mr","मराठी"],["bn","বাংলা"],
+["as","অসমীয়া"],["brx","बड़ो"],["doi","डोगरी"],["gu","ગુજરાતી"],
+["ks","کٲشُر"],["kok","कोंकणी"],["mai","मैथिली"],["mni","মেইতেই"],
+["ne","नेपाली"],["or","ଓଡ଼ିଆ"],["pa","ਪੰਜਾਬੀ"],["sa","संस्कृतम्"],
+["sat","ᱥᱟᱱᱛᱟᱲᱤ"],["sd","سنڌي"],["ur","اردو"],
+["ar","العربية"],["zh-CN","简体中文"],["zh-TW","繁體中文"],
+["ja","日本語"],["ko","한국어"],["fr","Français"],
+["de","Deutsch"],["es","Español"],["pt","Português"],
+["ru","Русский"],["it","Italiano"],["id","Bahasa Indonesia"],
+["ms","Bahasa Melayu"],["th","ไทย"],["vi","Tiếng Việt"],
+["tr","Türkçe"],["fa","فارسی"],["nl","Nederlands"],
+["pl","Polski"],["uk","Українська"],["el","Ελληνικά"],
+["sw","Kiswahili"],["fil","Filipino"],["my","မြန်မာ"],
+["km","ខ្មែរ"],["lo","ລາວ"],["si","සිංහල"],
+["he","עברית"],["hr","Hrvatski"],["sv","Svenska"],
+["da","Dansk"],["no","Norsk"],["fi","Suomi"],
+["cs","Čeština"],["hu","Magyar"],["ro","Română"],
+["bg","Български"],["sr","Српски"],["sk","Slovenčina"],
+["ca","Català"],["af","Afrikaans"],["am","አማርኛ"],
+["ha","Hausa"],["yo","Yorùbá"],["zu","isiZulu"]
+];
+
+const mrWorldVoiceLocales = {
+te:"te-IN",en:"en-IN",hi:"hi-IN",ta:"ta-IN",kn:"kn-IN",
+ml:"ml-IN",mr:"mr-IN",bn:"bn-IN",gu:"gu-IN",ne:"ne-NP",
+or:"or-IN",pa:"pa-IN",ur:"ur-PK",ar:"ar-SA",
+"zh-CN":"zh-CN","zh-TW":"zh-TW",ja:"ja-JP",ko:"ko-KR",
+fr:"fr-FR",de:"de-DE",es:"es-ES",pt:"pt-PT",ru:"ru-RU",
+it:"it-IT",id:"id-ID",ms:"ms-MY",th:"th-TH",vi:"vi-VN",
+tr:"tr-TR",fa:"fa-IR",nl:"nl-NL",pl:"pl-PL",uk:"uk-UA",
+el:"el-GR",sw:"sw-KE",fil:"fil-PH",my:"my-MM",km:"km-KH",
+lo:"lo-LA",si:"si-LK",he:"he-IL",sv:"sv-SE",da:"da-DK",
+no:"nb-NO",fi:"fi-FI",cs:"cs-CZ",hu:"hu-HU",ro:"ro-RO",
+bg:"bg-BG",af:"af-ZA"
+};
+
+// Shared microphone: mrRecognition
+let mrWorldBusy = false;
+
+function initMRWorldLanguages() {
+    const source = document.getElementById("mrWorldSource");
+    const target = document.getElementById("mrWorldTarget");
+    if (!source || !target || source.options.length) return;
+
+    mrWorldLanguages.forEach(([code,name]) => {
+        source.add(new Option(name,code));
+        if (code !== "auto") target.add(new Option(name,code));
+    });
+
+    source.value = "auto";
+    target.value = "te";
 }
 
-async function translateMRAnswer() {
-    const selector = document.getElementById("mrTranslateLanguage");
-    const answer = document.getElementById("answer");
-    const button = document.getElementById("mrTranslateButton");
+function openMRTranslator() {
+    const panel = document.getElementById("mrWorldTranslator");
+    if (!panel) return;
+    initMRWorldLanguages();
+    panel.style.display =
+        panel.style.display === "none" ? "block" : "none";
+}
 
-    if (!selector || !answer || !selector.value) return;
+function swapMRWorldLanguages() {
+    const source = document.getElementById("mrWorldSource");
+    const target = document.getElementById("mrWorldTarget");
+    if (!source || !target) return;
 
-    const targetLanguage = selector.value;
-    const originalText = answer.innerText.replace(/^MR AI:\s*/i, "").trim();
-
-    if (!originalText || originalText === "Translating... 🌐") {
-        alert("No MR AI answer available.");
+    if (source.value === "auto") {
+        document.getElementById("mrWorldStatus").textContent =
+            "Auto Detect source cannot be swapped. Select a source language first.";
         return;
     }
 
-    if (button) button.disabled = true;
+    const oldSource = source.value;
+    source.value = target.value;
+    target.value = oldSource;
+}
+
+async function translateMRWorldText() {
+    if (mrWorldBusy) return;
+
+    const source = document.getElementById("mrWorldSource");
+    const target = document.getElementById("mrWorldTarget");
+    const input = document.getElementById("mrWorldInput");
+    const output = document.getElementById("mrWorldOutput");
+    const status = document.getElementById("mrWorldStatus");
+    const button = document.getElementById("mrWorldTranslateButton");
+
+    const text = input.value.trim();
+    if (!text) {
+        status.textContent = "Please enter text or use Speak.";
+        return;
+    }
+    if (source.value !== "auto" && source.value === target.value) {
+        status.textContent = "Choose two different languages.";
+        return;
+    }
+
+    const sourceName = mrWorldLanguages.find(x => x[0] === source.value)?.[1] || source.value;
+    const targetName = mrWorldLanguages.find(x => x[0] === target.value)?.[1] || target.value;
+
+    mrWorldBusy = true;
+    button.disabled = true;
+    status.textContent = "Translating... 🌐";
+    output.textContent = "";
 
     try {
-        answer.innerText = "MR AI: Translating... 🌐";
-
         const response = await fetch(
             "https://mr-ai-backend-ys4i.onrender.com/api/chat",
             {
                 method: "POST",
-                headers: {"Content-Type": "application/json"},
+                headers: {"Content-Type":"application/json"},
                 body: JSON.stringify({
                     message:
-                        "Translate the following text into language code " +
-                        targetLanguage +
-                        ". Return only the translation.\n\n" + originalText,
-                    language: targetLanguage,
-                    conversationId: "translation-" + Date.now(),
+                        "Translate the following text from " + sourceName +
+                        " (language code " + source.value + ") into " +
+                        targetName + " (language code " + target.value +
+                        "). Preserve the complete meaning and natural phrasing. " +
+                        "Write only in the target language's native script. " +
+                        "Do not explain or add extra text.\n\n" + text,
+                    language: target.value,
+                    conversationId: "world-translation-" + Date.now(),
                     history: []
                 })
             }
         );
 
         const data = await response.json();
-
         if (!response.ok || !data.success || !data.answer) {
             throw new Error(data.error || "Translation failed");
         }
 
-        answer.innerText = "MR AI: " + data.answer.trim();
-
+        output.textContent = data.answer.trim();
+        status.textContent = "Translation completed successfully.";
     } catch (error) {
-        answer.innerText = "MR AI: " + originalText;
-        alert("Translation failed: " + error.message);
+        status.textContent = "Translation error: " + error.message;
     } finally {
-        if (button) button.disabled = false;
-        selector.style.display = "none";
-        selector.value = "";
+        mrWorldBusy = false;
+        button.disabled = false;
     }
+}
+
+function startMRWorldVoice() {
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const source = document.getElementById("mrWorldSource");
+    const input = document.getElementById("mrWorldInput");
+    const status = document.getElementById("mrWorldStatus");
+
+    if (!Recognition) {
+        status.textContent = "Voice recognition is not supported. Try Chrome.";
+        return;
+    }
+
+    if (source.value === "auto") {
+        status.textContent = "Select the spoken source language first.";
+        return;
+    }
+
+    stopMRVoice();
+
+    try {
+        mrRecognition = new Recognition();
+        mrRecognition.lang = mrWorldVoiceLocales[source.value] || source.value;
+        mrRecognition.continuous = false;
+        mrRecognition.interimResults = false;
+
+        mrRecognition.onstart = () => {
+            status.textContent = "Listening... Please speak.";
+        };
+
+        mrRecognition.onresult = async (event) => {
+            input.value = event.results[0][0].transcript;
+            status.textContent = "Voice captured. Translating...";
+            await translateMRWorldText();
+        };
+
+        mrRecognition.onerror = (event) => {
+            status.textContent = "Voice error: " + event.error;
+        };
+
+        mrRecognition.onend = () => {
+            mrRecognition = null;
+        };
+
+        mrRecognition.start();
+    } catch (error) {
+        mrRecognition = null;
+        status.textContent = "Voice could not start: " + error.message;
+    }
+}
+
+function speakMRWorldOutput() {
+    const text = document.getElementById("mrWorldOutput")?.textContent.trim();
+    const target = document.getElementById("mrWorldTarget");
+    const status = document.getElementById("mrWorldStatus");
+
+    if (!text) {
+        status.textContent = "No translated text to speak.";
+        return;
+    }
+
+    if (!window.speechSynthesis) {
+        status.textContent = "Speech output is not supported in this browser.";
+        return;
+    }
+
+    speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = mrWorldVoiceLocales[target.value] || target.value;
+    utterance.onstart = () => status.textContent = "Speaking translated text...";
+    utterance.onend = () => status.textContent = "Speech completed.";
+    speechSynthesis.speak(utterance);
+}
+
+function stopMRWorldVoice() {
+    stopMRVoice();
+
+    const status = document.getElementById("mrWorldStatus");
+    if (status) status.textContent = "Voice stopped.";
+}
+
+async function translateMRAnswer() {
+    const answer = document.getElementById("answer");
+    const target = document.getElementById("mrWorldTarget");
+    const input = document.getElementById("mrWorldInput");
+
+    if (!answer || !target || !input) return;
+
+    const original = answer.innerText.replace(/^MR AI:\s*/i, "").trim();
+    if (!original) return;
+
+    initMRWorldLanguages();
+    input.value = original;
+    document.getElementById("mrWorldTranslator").style.display = "block";
+    await translateMRWorldText();
 }
 
 let mrAILanguageRefreshInProgress = false;

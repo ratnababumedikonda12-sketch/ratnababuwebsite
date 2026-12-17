@@ -4,12 +4,27 @@ const mrSupabase = window.mrSupabase = window.supabase.createClient(
   {
     auth: {
       persistSession: true,
+      storage: window.sessionStorage,
       autoRefreshToken: true,
       detectSessionInUrl: true
     }
   }
 );
 let mrOtpPurpose = "login";
+async function mrSignUp() {
+  const { data, error } = await mrSupabase.auth.signUp({
+    email: mrEmail(),
+    password: mrPassword()
+  });
+
+  if (error) return mrStatus(error.message);
+
+  if (data.session) {
+    mrStatus("Account created! MR AI login successful.");
+  } else {
+    mrStatus("Account created. Please verify your email.");
+  }
+}
 
 function mrStatus(message) {
   const el = document.getElementById("mrAuthStatus");
@@ -87,7 +102,8 @@ async function mrLogout() {
 }
 
 function mrUpdateAuthUI(session) {
-  const app = document.getElementById("mrAIApp");
+  if (document.body) document.body.classList.toggle("rw-locked", !session);
+const app = null;
   const panel = document.getElementById("mrAuthPanel");
   const profileStatus = document.getElementById("profileStatus");
   const profileEmail = document.getElementById("profileEmail");
