@@ -73,27 +73,39 @@ async function mrVerifyOTP() {
 }
 
 async function mrForgotPassword() {
-  const { error } = await mrSupabase.auth.resetPasswordForEmail(mrEmail());
+  const email = mrEmail();
+
+  if (!email) {
+    return mrStatus("Please enter your email address.");
+  }
+
+  const { error } = await mrSupabase.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://ratnababumedikonda12-sketch.github.io/ratnababuwebsite/"
+  });
+
   if (error) return mrStatus(error.message);
 
-  const panel = document.getElementById("mrPasswordResetPanel");
-  if (panel) panel.style.display = "block";
-  mrStatus("Password reset email sent. Check your email.");
+  mrStatus("Password reset link sent. Please check your email.");
 }
 
 async function mrResetPassword() {
-  const { error } = await mrSupabase.auth.verifyOtp({
-    email: mrEmail(),
-    token: mrOtp(),
-    type: "recovery"
+  const newPassword =
+    document.getElementById("mrNewPassword").value;
+
+  if (newPassword.length < 6) {
+    return mrStatus("Password must be at least 6 characters.");
+  }
+
+  const { error } = await mrSupabase.auth.updateUser({
+    password: newPassword
   });
+
   if (error) return mrStatus(error.message);
 
-  const result = await mrSupabase.auth.updateUser({
-    password: document.getElementById("mrNewPassword").value
-  });
-  if (result.error) return mrStatus(result.error.message);
-  mrStatus("Password changed successfully!");
+  mrStatus("Password changed successfully! Please login again.");
+
+  document.getElementById("mrNewPassword").value = "";
+  await mrSupabase.auth.signOut();
 }
 
 async function mrLogout() {
@@ -130,6 +142,12 @@ const app = null;
 
 mrSupabase.auth.onAuthStateChange((event, session) => {
   mrUpdateAuthUI(session);
+
+  if (event === "PASSWORD_RECOVERY") {
+    const panel = document.getElementById("mrPasswordResetPanel");
+    if (panel) panel.style.display = "block";
+    mrStatus("Enter your new password.");
+  }
 });
 
 mrSupabase.auth.getSession().then(({ data, error }) => {
