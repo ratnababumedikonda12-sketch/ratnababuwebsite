@@ -813,7 +813,9 @@ body.rw-locked > #mrAuthPanel {
 <a href="#calculator" id="navCalculator">Calculator</a>
 <a href="#contact" id="navContact">Contact</a>
 <a href="#history" id="navHistory">📜 History</a>
-<a href="https://ar-connect.onrender.com/meeting.html" target="_blank" rel="noopener noreferrer">📹 AR Connect</a>
+<a href="#mba-academy">🎓 MBA Academy</a>
+<a href="https://ar-connect.onrende
+r.com/meeting.html" target="_blank" rel="noopener noreferrer">📹 AR Connect</a>
 </nav>
 
 
@@ -824,10 +826,63 @@ body.rw-locked > #mrAuthPanel {
 <p id="homeText1">Welcome to Ratnababu World.</p>
 <p id="homeText2">Thank you for visiting my website.</p>
 </div>
+<div class="card" id="mba-academy">
+  <h2>🎓 MR AI International MBA Academy</h2>
+  <p>Learn MBA subjects with MR AI as your personal teacher.</p>
 
+  <h3>📚 MBA Semesters</h3>
 
+  <details>
+    <summary>Semester 1</summary>
+    <p>Principles of Management</p>
+    <p>Business Economics</p>
+    <p>Financial Accounting</p>
+    <p>Business Communication</p>
+    <p>Marketing Management</p>
+    <p>Organizational Behaviour</p>
+    <p>Business Statistics</p>
+  </details>
 
+  <details>
+    <summary>Semester 2</summary>
+    <p>Human Resource Management</p>
+    <p>Financial Management</p>
+    <p>Operations Management</p>
+    <p>Business Research Methods</p>
+    <p>Business Law</p>
+    <p>Management Information Systems</p>
+  </details>
+
+  <details>
+    <summary>Semester 3</summary>
+    <p>Strategic Management</p>
+    <p>International Business</p>
+    <p>Project Management</p>
+    <p>Business Analytics</p>
+    <p>Digital Marketing</p>
+    <p>Entrepreneurship</p>
+  </details>
+
+  <details>
+    <summary>Semester 4</summary>
+    <p>Global Business Strategy</p>
+    <p>International Finance</p>
+    <p>Leadership</p>
+    <p>Business Ethics</p>
+    <p>Final MBA Project</p>
+  </details>
+
+  <h3>🤖 Ask MR AI – MBA Teacher</h3>
+  <textarea id="mbaQuestion"
+    placeholder="Ask any MBA subject question..."
+    rows="4"></textarea>
+<button onclick="askMBAQuestion()">Ask MR AI Teacher</button>
+
+  <div id="mbaAnswer">MR AI: Welcome to MBA Academy!</div>
+
+</div>
 <div class="card" id="ar-connect">
+
   <h2 id="arConnectTitle">📹 AR Connect – Video Meetings</h2>
   <p>Connect with friends and family through video and audio calls.</p>
   <a class="ar-connect-button"
@@ -1550,6 +1605,57 @@ async function askAI(){
 }
 
 /* New Chat: preserve personal memory */
+
+async function askMBAQuestion() {
+    const input = document.getElementById("mbaQuestion");
+    const output = document.getElementById("mbaAnswer");
+    const question = input.value.trim();
+
+    if (!question) {
+        output.textContent = "Please enter your MBA question.";
+        return;
+    }
+
+    const language = document.getElementById("language")?.value || "en";
+
+    let conversationId = localStorage.getItem("rwMBAConversationId");
+
+    if (!conversationId) {
+        conversationId = "rw_mba_" + Date.now();
+        localStorage.setItem("rwMBAConversationId", conversationId);
+    }
+
+    output.textContent = "MR AI is preparing your MBA lesson...";
+
+    try {
+        const response = await fetch(
+            "https://mr-ai-backend-ys4i.onrender.com/api/chat",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: "You are an expert MBA teacher. Teach step by step with definitions, examples, practical applications, summary and practice questions. Reply in language code: " + language + ". Student question: " + question,
+                    language: language,
+                    conversationId: conversationId
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.error || "MBA request failed");
+        }
+
+        output.textContent = data.answer || "No answer received.";
+
+    } catch (error) {
+        output.textContent = "MR AI Error: " + error.message;
+    }
+}
+
 function newMRChat(){
     archiveMRChat();
 
