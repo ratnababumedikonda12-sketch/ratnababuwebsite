@@ -114,7 +114,7 @@ async function mrLogout() {
 }
 
 function mrUpdateAuthUI(session) {
-  if (document.body) document.body.classList.toggle("rw-locked", !session);
+  if (document.body) document.body.classList.remove("rw-locked");
 const app = null;
   const panel = document.getElementById("mrAuthPanel");
   const profileStatus = document.getElementById("profileStatus");
@@ -133,8 +133,8 @@ const app = null;
     }
     if (profileLogout) profileLogout.style.display = "inline-block";
   } else {
-    mrStatus("Please login to MR AI.");
-    if (profileStatus) profileStatus.innerText = "Please login to MR AI.";
+    mrStatus("MR AI is ready. Ask your question.");
+    if (profileStatus) profileStatus.innerText = "MR AI is ready without login.";
     if (profileEmail) profileEmail.style.display = "none";
     if (profileLogout) profileLogout.style.display = "none";
   }
