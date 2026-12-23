@@ -814,6 +814,7 @@ body.rw-locked > #mrAuthPanel {
 <a href="#contact" id="navContact">Contact</a>
 <a href="#history" id="navHistory">📜 History</a>
 <a href="#mba-academy">🎓 MBA Academy</a>
+<a href="#lawyer-academy">⚖️ LL.B Academy</a>
 <a href="https://ar-connect.onrende
 r.com/meeting.html" target="_blank" rel="noopener noreferrer">📹 AR Connect</a>
 </nav>
@@ -968,6 +969,33 @@ r.com/meeting.html" target="_blank" rel="noopener noreferrer">📹 AR Connect</a
   <div id="mbaAnswer">MR AI: Welcome to MBA Academy!</div>
 
 </div>
+
+<div class="card" id="lawyer-academy">
+  <h2>⚖️ MR AI International LL.B Academy</h2>
+  <p>Learn Indian Law at LL.B level in English and Telugu with MR AI.</p>
+
+  <h3>📚 International LL.B Learning Course – 12 Modules</h3>
+
+  <label for="lawSubject"><b>Select a Lesson / పాఠాన్ని ఎంచుకోండి:</b></label>
+  <select id="lawSubject" style="width:100%;padding:12px;margin:10px 0;border-radius:8px">
+    <option value="">Loading lessons...</option>
+  </select>
+
+  <button type="button" onclick="loadLawLesson()">📖 Open Study Notes</button>
+
+  <div id="lawNotes" style="white-space:pre-wrap;margin-top:15px;padding:15px;border-radius:12px;background:#f1f5f9;color:#172033">
+    Select a lesson to start learning.
+  </div>
+
+  <div id="lawQuiz" style="margin-top:15px"></div>
+  <div id="lawResult" style="margin-top:12px;font-weight:bold"></div>
+
+  <hr style="margin:25px 0">
+  <h3>📌 Course Information</h3>
+  <p>This is an educational introductory course. Completing it does not provide an LL.B. degree or qualify anyone to practise law. Professional legal practice requires the legally recognized qualifications and enrolment applicable in India.</p>
+  <p>ఈ కోర్సు విద్యా ప్రయోజనాల కోసం మాత్రమే. ఇది LL.B. డిగ్రీ కాదు; న్యాయవాదిగా ప్రాక్టీస్ చేయడానికి అవసరమైన అర్హతలకు ప్రత్యామ్నాయం కాదు.</p>
+</div>
+
 <div class="card" id="ar-connect">
 
   <h2 id="arConnectTitle">📹 AR Connect – Video Meetings</h2>
@@ -1944,8 +1972,15 @@ function newMRChat(){
     localStorage.setItem("mrAIConversationId", mrConversationId);
     localStorage.removeItem("mrAIConversationHistory");
 
+    document.getElementById("question").value = "";
     document.getElementById("answer").innerText =
         "MR AI: కొత్త చాట్ ప్రారంభమైంది! 😊";
+
+    const imageInput = document.getElementById("mrAIImageInput");
+    if (imageInput) imageInput.value = "";
+
+    const imagePreview = document.getElementById("mrAIImagePreview");
+    if (imagePreview) imagePreview.style.display = "none";
 }
 
 /* Clear Memory: remove conversation and saved name */
@@ -1958,6 +1993,14 @@ function clearMRMemory(){
     localStorage.setItem("mrAIConversationId", mrConversationId);
     localStorage.removeItem("mrAIConversationHistory");
     localStorage.removeItem("mrAIPersistentMemory");
+
+    document.getElementById("question").value = "";
+
+    const imageInput = document.getElementById("mrAIImageInput");
+    if (imageInput) imageInput.value = "";
+
+    const imagePreview = document.getElementById("mrAIImagePreview");
+    if (imagePreview) imagePreview.style.display = "none";
 
     answer.innerText = "MR AI: ఈ పరికరంలోని Memory తొలగించబడింది! 😊";
 }
@@ -3309,6 +3352,7 @@ function clearMRCode() {
 <script src="mba-semester2.js"></script>
 <script src="mba-semester3.js"></script>
 <script src="mba-semester4.js?v=2"></script>
+<script src="lawyer-academy.js?v=4"></script>
 </body>
 </html>
 
