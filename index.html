@@ -872,6 +872,93 @@ r.com/meeting.html" target="_blank" rel="noopener noreferrer">📹 AR Connect</a
     <p>Final MBA Project</p>
   </details>
 
+
+  <hr style="margin:20px 0">
+  <h3>📖 Semester 1 – Interactive Learning</h3>
+  <label for="mbaSubject"><b>Select MBA Subject:</b></label>
+  <select id="mbaSubject" style="width:100%;padding:12px;margin:10px 0;border-radius:8px">
+    <option value="">Choose a Subject</option>
+    <option>Principles of Management</option>
+    <option>Business Economics</option>
+    <option>Financial Accounting</option>
+    <option>Business Communication</option>
+    <option>Marketing Management</option>
+    <option>Organizational Behaviour</option>
+    <option>Business Statistics</option>
+  </select>
+  <button type="button" onclick="loadMBALesson()">📚 Open Study Notes</button>
+  <div id="mbaStudyNotes" style="margin-top:15px;padding:15px;border-radius:12px;background:#f1f5f9;color:#172033">
+    Select a subject to start learning.
+  </div>
+  <div id="mbaQuiz" style="margin-top:15px"></div>
+  <div id="mbaQuizResult" style="margin-top:12px;font-weight:bold"></div>
+
+  <hr style="margin:25px 0">
+  <h3>📖 Semester 2 – Interactive Learning</h3>
+
+  <label for="mbaSubject2"><b>Select Semester 2 Subject:</b></label>
+  <select id="mbaSubject2" style="width:100%;padding:12px;margin:10px 0;border-radius:8px">
+    <option value="">Choose a Subject</option>
+    <option>Human Resource Management</option>
+    <option>Financial Management</option>
+    <option>Operations Management</option>
+    <option>Business Research Methods</option>
+    <option>Business Law</option>
+    <option>Management Information Systems</option>
+  </select>
+
+  <button type="button" onclick="loadMBALesson2()">📚 Open Semester 2 Notes</button>
+
+  <div id="mbaStudyNotes2" style="margin-top:15px;padding:15px;border-radius:12px;background:#f1f5f9;color:#172033">
+    Select a Semester 2 subject to start learning.
+  </div>
+
+  <div id="mbaQuiz2" style="margin-top:15px"></div>
+  <div id="mbaQuizResult2" style="margin-top:12px;font-weight:bold"></div>
+
+  <hr style="margin:25px 0">
+
+  <h3>📖 Semester 3 – Interactive Learning</h3>
+
+  <label for="mbaSubject3"><b>Select Semester 3 Subject:</b></label>
+
+  <select id="mbaSubject3" style="width:100%;padding:12px;margin:10px 0;border-radius:8px">
+    <option value="">Choose a Subject</option>
+    <option>Strategic Management</option>
+    <option>International Business</option>
+    <option>Project Management</option>
+    <option>Business Analytics</option>
+    <option>Digital Marketing</option>
+    <option>Entrepreneurship</option>
+  </select>
+
+  <button type="button" onclick="loadMBALesson3()">📚 Open Semester 3 Notes</button>
+
+  <div id="mbaStudyNotes3" style="margin-top:15px;padding:15px;border-radius:12px;background:#f1f5f9;color:#172033">
+    Select a Semester 3 subject to start learning.
+  </div>
+
+  <div id="mbaQuiz3" style="margin-top:15px"></div>
+  <div id="mbaQuizResult3" style="margin-top:12px;font-weight:bold"></div>
+
+  <hr style="margin:25px 0">
+  <h3>📖 Semester 4 – Interactive Learning</h3>
+  <label for="mbaSubject4"><b>Select Semester 4 Subject:</b></label>
+  <select id="mbaSubject4" style="width:100%;padding:12px;margin:10px 0;border-radius:8px">
+    <option value="">Choose a Subject</option>
+    <option>Global Strategic Leadership</option>
+    <option>International Financial Management</option>
+    <option>Global Marketing Management</option>
+    <option>International Supply Chain Management</option>
+    <option>Corporate Governance & Business Ethics</option>
+    <option>Innovation & Entrepreneurship</option>
+    <option>MBA Final Capstone Project</option>
+  </select>
+  <button type="button" onclick="loadMBALesson4()">📚 Open Semester 4 Notes</button>
+  <div id="mbaStudyNotes4" style="margin-top:15px;padding:15px;border-radius:12px;background:#f1f5f9;color:#172033">Select a Semester 4 subject to start learning.</div>
+  <div id="mbaQuiz4" style="margin-top:15px"></div>
+  <div id="mbaQuizResult4" style="margin-top:12px;font-weight:bold"></div>
+
   <h3>🤖 Ask MR AI – MBA Teacher</h3>
   <textarea id="mbaQuestion"
     placeholder="Ask any MBA subject question..."
@@ -1605,6 +1692,198 @@ async function askAI(){
 }
 
 /* New Chat: preserve personal memory */
+
+
+
+// MBA 70 MCQ PROFESSIONAL V1
+
+const mbaLessons = {
+"Principles of Management": {
+notes: "నిర్వహణ అనేది సంస్థ లక్ష్యాలను సమర్థవంతంగా సాధించడానికి మానవ, ఆర్థిక మరియు భౌతిక వనరులను ప్రణాళికాబద్ధంగా ఉపయోగించడం. ప్రధాన విధులు: Planning, Organizing, Staffing, Directing, Controlling. Managementలో Efficiency అంటే తక్కువ వనరులతో పని చేయడం; Effectiveness అంటే సరైన లక్ష్యాలను సాధించడం.",
+questions: [
+["What is the first function of management?",["Planning","Controlling","Staffing","Directing"],0,"Planning determines objectives and the actions needed to achieve them."],
+["Who is known as the father of scientific management?",["Peter Drucker","F.W. Taylor","Henri Fayol","Elton Mayo"],1,"F.W. Taylor is widely known as the father of scientific management."],
+["How many main functions are commonly identified in management?",["Three","Four","Five","Seven"],2,"The commonly taught functions are planning, organizing, staffing, directing and controlling."],
+["What is organizing?",["Setting prices","Allocating tasks and resources","Hiring customers","Preparing advertisements"],1,"Organizing arranges activities, people and resources to achieve objectives."],
+["Staffing mainly involves:",["Recruiting and selecting employees","Selling products","Preparing budgets only","Auditing accounts"],0,"Staffing includes recruitment, selection, training and development."],
+["Directing includes:",["Motivating and guiding employees","Preparing balance sheets","Setting tax rates","Measuring inflation"],0,"Directing guides, supervises and motivates people at work."],
+["Controlling compares actual performance with:",["Competitors","Planned standards","Market prices","Employee age"],1,"Control identifies deviations by comparing actual results with standards."],
+["Efficiency means:",["Achieving goals regardless of cost","Using resources wisely","Increasing paperwork","Avoiding planning"],1,"Efficiency focuses on minimizing waste and using resources well."],
+["Which level of management usually sets overall strategy?",["First-line","Middle","Top","Operational staff"],2,"Top management establishes overall direction and long-term strategy."],
+["Delegation means:",["Transferring authority for tasks","Removing all responsibility","Closing departments","Reducing product quality"],0,"Delegation gives a subordinate authority to perform assigned tasks."]
+]
+},
+
+"Business Economics": {
+notes: "Business Economics అనేది వ్యాపార నిర్ణయాలకు ఆర్థిక సూత్రాలను ఉపయోగించే విభాగం. ముఖ్యమైన అంశాలు: Demand, Supply, Elasticity, Cost, Revenue, Production మరియు Market Structures. ఇది ధరలు, ఉత్పత్తి, ఖర్చులు మరియు లాభాలపై నిర్ణయాలు తీసుకోవడంలో సహాయపడుతుంది.",
+questions: [
+["What does the law of demand generally state?",["Price rises, demand rises","Price rises, demand falls","Price has no effect","Supply always falls"],1,"Other things being equal, quantity demanded generally falls when price rises."],
+["What is the meaning of supply?",["Quantity sellers are willing to sell","Customer income","Total population","Government spending"],0,"Supply is the quantity producers are willing and able to offer at different prices."],
+["What is a market equilibrium price?",["Price at which demand equals supply","Highest possible price","Lowest wage","Price fixed by every seller"],0,"Equilibrium occurs where quantity demanded equals quantity supplied."],
+["What does price elasticity of demand measure?",["Change in income","Responsiveness of demand to price changes","Total production","Employee productivity"],1,"It measures how strongly quantity demanded responds to a price change."],
+["A fixed cost generally:",["Changes with every unit","Does not change with output in the short run","Is always zero","Equals revenue"],1,"Fixed costs remain constant over a relevant output range in the short run."],
+["What is marginal cost?",["Total fixed cost","Cost of producing one additional unit","Total revenue","Average selling price"],1,"Marginal cost is the additional cost of producing one more unit."],
+["Profit is generally calculated as:",["Cost minus sales","Revenue minus total cost","Assets plus liabilities","Price plus tax"],1,"Profit equals total revenue minus total costs."],
+["Which market has many sellers offering differentiated products?",["Monopoly","Perfect competition","Monopolistic competition","Monopsony"],2,"Monopolistic competition features many firms with differentiated products."],
+["What is opportunity cost?",["Only money spent","Value of the next best alternative given up","Total fixed cost","Government tax"],1,"Opportunity cost is the value of the best alternative forgone."],
+["Inflation means:",["A general rise in prices","A fall in all wages","An increase in exports only","Zero unemployment"],0,"Inflation is a sustained increase in the general price level."]
+]
+},
+
+"Financial Accounting": {
+notes: "Financial Accounting సంస్థ ఆర్థిక లావాదేవీలను నమోదు చేసి నివేదికల రూపంలో చూపిస్తుంది. ముఖ్యమైన అంశాలు: Accounting Equation, Journal, Ledger, Trial Balance, Profit and Loss Account, Balance Sheet మరియు Cash Flow Statement. ఈ నివేదికలు వ్యాపార ఆర్థిక స్థితిని అర్థం చేసుకోవడానికి ఉపయోగపడతాయి.",
+questions: [
+["Which statement shows assets and liabilities?",["Cash Book","Balance Sheet","Sales Book","Invoice"],1,"The balance sheet reports assets, liabilities and equity at a particular date."],
+["What is the basic accounting equation?",["Assets = Liabilities + Equity","Assets = Revenue - Expenses","Profit = Assets + Cash","Liabilities = Sales + Expenses"],0,"The accounting equation is Assets = Liabilities + Owner's Equity."],
+["Where are transactions first recorded?",["Ledger","Journal","Balance Sheet","Trial Balance"],1,"Transactions are initially recorded in the journal."],
+["What is a ledger?",["A book of final accounts only","A collection of accounts","A bank statement","A tax receipt"],1,"A ledger contains individual accounts where journal entries are posted."],
+["What does a trial balance check?",["Arithmetic equality of debit and credit balances","Market demand","Employee attendance","Product quality"],0,"A trial balance checks whether total debit balances equal total credit balances."],
+["Revenue generally means:",["Income earned from operations","Money borrowed only","Owner's drawings","Unpaid tax"],0,"Revenue is income generated from normal business activities."],
+["An expense is:",["A cost incurred to earn revenue","An owner's investment","A customer order","A business asset"],0,"Expenses are costs incurred in generating revenue."],
+["Depreciation refers to:",["Increase in cash","Allocation of an asset's depreciable cost over useful life","Increase in sales","Payment of dividends"],1,"Depreciation allocates the cost of a tangible asset over its useful life."],
+["Which account normally has a debit balance?",["Sales revenue","Capital","Cash","Loan payable"],2,"Cash is an asset account and normally carries a debit balance."],
+["What does a cash flow statement report?",["Cash inflows and outflows","Only credit sales","Only employee salaries","Market share"],0,"The cash flow statement reports cash movements from operating, investing and financing activities."]
+]
+},
+
+"Business Communication": {
+notes: "Business Communication అనేది సంస్థలో సమాచారం, ఆలోచనలు మరియు సూచనలను స్పష్టంగా పంచుకునే ప్రక్రియ. ముఖ్యమైన అంశాలు: Verbal Communication, Written Communication, Listening, Email Writing, Reports, Meetings మరియు Presentation Skills. మంచి కమ్యూనికేషన్ సంస్థ పనితీరును మెరుగుపరుస్తుంది.",
+questions: [
+["Which is an example of written communication?",["Telephone call","Email","Face-to-face talk","Gesture"],1,"An email communicates information in written form."],
+["What is active listening?",["Interrupting frequently","Giving full attention and understanding","Ignoring the speaker","Changing the topic"],1,"Active listening involves attention, understanding and appropriate feedback."],
+["What should a professional email subject line be?",["Clear and relevant","Always blank","Very confusing","Unrelated"],0,"A clear subject line helps the recipient understand the email's purpose."],
+["Which communication uses spoken words?",["Verbal communication","Non-verbal communication","Visual symbols only","Written communication"],0,"Verbal communication uses spoken language."],
+["Body language is an example of:",["Non-verbal communication","Accounting","Financial planning","Written reporting"],0,"Body language communicates through gestures, posture and facial expressions."],
+["What is feedback?",["A response to a message","A company asset","A tax payment","A product label"],0,"Feedback tells the sender how the message was received or understood."],
+["A formal business report should be:",["Organized and factual","Unclear and emotional","Without evidence","Always handwritten"],0,"Business reports should present information clearly, logically and accurately."],
+["Which is important in a presentation?",["Clear structure","Reading too fast","Avoiding the audience","Using unrelated content"],0,"A clear structure helps the audience follow the presentation."],
+["Communication noise means:",["Anything that interferes with a message","A written greeting","A company profit","A meeting agenda"],0,"Noise is any barrier that distorts or interrupts communication."],
+["The best way to handle a disagreement professionally is to:",["Listen and discuss respectfully","Shout louder","Ignore all facts","Insult colleagues"],0,"Respectful discussion and listening help resolve workplace disagreements."]
+]
+},
+
+"Marketing Management": {
+notes: "Marketing Management అనేది కస్టమర్ అవసరాలను గుర్తించి ఉత్పత్తులు లేదా సేవలను సరైన విధంగా మార్కెట్ చేయడం. ముఖ్యమైన అంశాలు: Product, Price, Place, Promotion — ఇవే 4 Ps of Marketing. Segmentation, Targeting, Positioning మరియు Customer Satisfaction కూడా ముఖ్యమైనవి.",
+questions: [
+["How many elements are in the traditional marketing mix?",["2","3","4","6"],2,"The traditional marketing mix has four Ps: Product, Price, Place and Promotion."],
+["Which of the following is one of the 4 Ps?",["People only","Product","Payroll","Profit"],1,"Product is one of the traditional marketing mix elements."],
+["Market segmentation means:",["Dividing a market into customer groups","Closing a market","Increasing taxes","Removing customers"],0,"Segmentation divides a broad market into groups with similar needs."],
+["What is a target market?",["Everyone in the world","The customer group a firm aims to serve","Only competitors","Company employees"],1,"A target market is the selected group of customers a business intends to reach."],
+["Branding helps a product to:",["Be identified and differentiated","Avoid all costs","Remove customer needs","Stop competition"],0,"Branding creates identity and helps distinguish a product from competitors."],
+["Promotion mainly aims to:",["Inform and persuade customers","Prepare accounts","Hire workers","Manufacture raw materials"],0,"Promotion communicates product value and encourages customer action."],
+["What does customer satisfaction compare?",["Customer expectations and experience","Assets and liabilities","Imports and exports","Wages and taxes"],0,"Satisfaction depends on how actual experience compares with expectations."],
+["Which is an example of digital marketing?",["Social media advertising","Paper filing only","Factory maintenance","Payroll processing"],0,"Social media advertising is a digital marketing activity."],
+["A product's price is:",["The amount customers pay","The number of employees","The factory location","The company logo"],0,"Price is the amount charged in exchange for a product or service."],
+["Positioning refers to:",["Creating a distinct place in customers' minds","Moving office furniture","Hiring a manager","Recording expenses"],0,"Positioning shapes how customers perceive a brand relative to alternatives."]
+]
+},
+
+"Organizational Behaviour": {
+notes: "Organizational Behaviour అనేది సంస్థలో వ్యక్తులు మరియు బృందాలు ఎలా ప్రవర్తిస్తాయో అధ్యయనం చేసే విభాగం. ముఖ్యమైన అంశాలు: Motivation, Leadership, Teamwork, Communication, Organizational Culture, Conflict మరియు Job Satisfaction. ఇది ఉద్యోగుల పనితీరు మరియు సంస్థ వాతావరణాన్ని మెరుగుపరచడంలో సహాయపడుతుంది.",
+questions: [
+["Organizational Behaviour mainly studies:",["Machines","People at work","Weather","Building design"],1,"Organizational Behaviour studies individuals and groups in organizations."],
+["Motivation refers to:",["Forces that encourage action","Office furniture","Annual tax","Product packaging"],0,"Motivation is the set of forces that initiates and sustains goal-directed behaviour."],
+["Who proposed the hierarchy of needs theory?",["Abraham Maslow","F.W. Taylor","Adam Smith","Philip Kotler"],0,"Abraham Maslow proposed the hierarchy of needs."],
+["Leadership is the process of:",["Influencing people toward goals","Recording invoices","Setting product prices only","Preparing tax returns"],0,"Leadership influences and guides people toward shared objectives."],
+["Teamwork means:",["People working together toward a common goal","Working without communication","Competing within every task","Avoiding responsibility"],0,"Teamwork involves cooperation and shared responsibility."],
+["Organizational culture means:",["Shared values and beliefs in an organization","Only office location","Only salary amount","A financial statement"],0,"Organizational culture includes shared values, norms and practices."],
+["Job satisfaction refers to:",["An employee's positive feeling about their job","Company sales only","Customer tax","Machine speed"],0,"Job satisfaction describes how positively an employee feels about their work."],
+["Conflict management aims to:",["Address disagreements constructively","Increase personal attacks","Avoid every discussion","Hide all problems"],0,"Constructive conflict management seeks workable solutions to disagreements."],
+["A democratic leader generally:",["Encourages participation","Makes every decision secretly","Never listens","Avoids the team"],0,"Democratic leadership involves team participation in decision-making."],
+["Employee turnover means:",["Employees leaving and being replaced","Increase in product price","Growth in inventory","Customer feedback"],0,"Turnover measures employees leaving an organization over a period."]
+]
+},
+
+"Business Statistics": {
+notes: "Business Statistics అనేది వ్యాపార డేటాను సేకరించడం, విశ్లేషించడం మరియు నిర్ణయాలు తీసుకోవడానికి ఉపయోగించే శాస్త్రం. ముఖ్యమైన అంశాలు: Mean, Median, Mode, Range, Probability, Sampling, Charts మరియు Data Analysis. గణాంకాలు వ్యాపార నిర్ణయాలను ఆధారాలతో తీసుకోవడంలో సహాయపడతాయి.",
+questions: [
+["What is the average of 2, 4 and 6?",["2","3","4","6"],2,"Mean = (2 + 4 + 6) / 3 = 4."],
+["What is the median of 1, 3, 5?",["1","3","5","9"],1,"The median is the middle value in ordered data: 3."],
+["What is the mode?",["The most frequent value","The largest value always","The smallest value always","The total of values"],0,"Mode is the value that occurs most frequently."],
+["What is the range of 4, 7, 10?",["3","6","10","21"],1,"Range = maximum minus minimum = 10 - 4 = 6."],
+["Probability values range from:",["0 to 1","1 to 10","-10 to 10","0 to 1000"],0,"Probability ranges from 0 (impossible) to 1 (certain)."],
+["A sample is:",["A subset of a population","The entire universe always","A company expense","A type of invoice"],0,"A sample is a selected subset used to study a larger population."],
+["Which chart is useful for comparing categories?",["Bar chart","Balance sheet","Journal","Invoice"],0,"Bar charts compare values across categories."],
+["What is the mean of 5, 5 and 8?",["5","6","8","18"],1,"Mean = (5 + 5 + 8) / 3 = 6."],
+["A pie chart is commonly used to show:",["Parts of a whole","Only time trends","Employee attendance only","Exact written messages"],0,"A pie chart displays how categories contribute to a whole."],
+["What is a variable in statistics?",["A characteristic that can take different values","A fixed company logo","A bank account only","A type of tax"],0,"A variable is a characteristic that can vary across observations."]
+]
+}
+};
+
+function loadMBALesson() {
+  const subject = document.getElementById("mbaSubject").value;
+  const notes = document.getElementById("mbaStudyNotes");
+  const quiz = document.getElementById("mbaQuiz");
+  const result = document.getElementById("mbaQuizResult");
+
+  if (!subject || !mbaLessons[subject]) {
+    notes.textContent = "Please select an MBA subject.";
+    quiz.innerHTML = "";
+    result.textContent = "";
+    return;
+  }
+
+  const lesson = mbaLessons[subject];
+  notes.innerHTML = "<h3>📖 " + subject + "</h3>" +
+    "<p>" + lesson.notes + "</p>" +
+    "<p><b>Study Tip:</b> Read the notes carefully and attempt all 10 questions.</p>";
+
+  quiz.innerHTML = "<h3>🧠 MBA Practice Exam – 10 Questions</h3>" +
+    "<p>Total Marks: 10 | One mark for each correct answer.</p>" +
+    lesson.questions.map((item, index) =>
+      '<div style="padding:12px;margin:12px 0;border:1px solid #999;border-radius:10px">' +
+      '<p><b>Q' + (index + 1) + '. ' + item[0] + '</b></p>' +
+      item[1].map((option, i) =>
+        '<label style="display:block;margin:8px 0"><input type="radio" name="mbaOption_' + index + '" value="' + i + '"> ' + option + '</label>'
+      ).join("") +
+      '</div>'
+    ).join("") +
+    '<button type="button" onclick="checkMBAQuiz()">Submit Final Exam</button>';
+
+  result.textContent = "";
+}
+
+function checkMBAQuiz() {
+  const subject = document.getElementById("mbaSubject").value;
+  const result = document.getElementById("mbaQuizResult");
+
+  if (!subject || !mbaLessons[subject]) {
+    result.textContent = "Please select a subject first.";
+    return;
+  }
+
+  const questions = mbaLessons[subject].questions;
+  let score = 0;
+  let answered = 0;
+  let review = "<h3>📊 Exam Result & Answer Review</h3>";
+
+  questions.forEach((item, index) => {
+    const selected = document.querySelector('input[name="mbaOption_' + index + '"]:checked');
+    if (selected) answered++;
+
+    const correct = selected && Number(selected.value) === item[2];
+    if (correct) score++;
+
+    review += '<div style="padding:10px;margin:8px 0;border:1px solid #999;border-radius:8px">' +
+      '<b>Q' + (index + 1) + '. ' + (correct ? '✅ Correct' : '❌ Incorrect') + '</b><br>' +
+      'Correct Answer: ' + item[1][item[2]] + '<br>' +
+      'Explanation: ' + item[3] + '</div>';
+  });
+
+  if (answered < questions.length) {
+    result.innerHTML = '<p>⚠️ You answered ' + answered + ' out of ' +
+      questions.length + ' questions. Unanswered questions count as zero.</p>' + review;
+  } else {
+    result.innerHTML = '<h3>🎓 Your Score: ' + score + '/10 (' +
+      (score * 10) + '%)</h3>' +
+      '<p>' + (score >= 5 ? '🎉 Pass – Well done!' : '📚 More practice needed. Keep learning!') +
+      '</p>' + review;
+  }
+
+  result.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
 
 async function askMBAQuestion() {
     const input = document.getElementById("mbaQuestion");
@@ -3027,6 +3306,9 @@ function clearMRCode() {
 }
 </script>
 
+<script src="mba-semester2.js"></script>
+<script src="mba-semester3.js"></script>
+<script src="mba-semester4.js?v=2"></script>
 </body>
 </html>
 
