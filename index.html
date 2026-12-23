@@ -815,6 +815,8 @@ body.rw-locked > #mrAuthPanel {
 <a href="#history" id="navHistory">📜 History</a>
 <a href="#mba-academy">🎓 MBA Academy</a>
 <a href="#lawyer-academy">⚖️ LL.B Academy</a>
+<a href="#btech-academy">💻 B.Tech Academy</a>
+<a href="#mpc-academy">📚 MPC Academy</a>
 <a href="https://ar-connect.onrende
 r.com/meeting.html" target="_blank" rel="noopener noreferrer">📹 AR Connect</a>
 </nav>
@@ -994,6 +996,63 @@ r.com/meeting.html" target="_blank" rel="noopener noreferrer">📹 AR Connect</a
   <h3>📌 Course Information</h3>
   <p>This is an educational introductory course. Completing it does not provide an LL.B. degree or qualify anyone to practise law. Professional legal practice requires the legally recognized qualifications and enrolment applicable in India.</p>
   <p>ఈ కోర్సు విద్యా ప్రయోజనాల కోసం మాత్రమే. ఇది LL.B. డిగ్రీ కాదు; న్యాయవాదిగా ప్రాక్టీస్ చేయడానికి అవసరమైన అర్హతలకు ప్రత్యామ్నాయం కాదు.</p>
+</div>
+
+
+<div class="card" id="btech-academy">
+  <h2>💻 MR AI International B.Tech Academy</h2>
+  <p>Learn Engineering in English and Telugu. 4 Years – 8 Semesters.</p>
+
+  <label>Select Engineering Branch:</label>
+  <select id="btechBranch" onchange="loadBTechSemesters()">
+    <option value="">Select Branch</option>
+  </select>
+
+  <label>Select Semester:</label>
+  <select id="btechSemester" onchange="loadBTechSubjects()">
+    <option value="">Select Semester</option>
+  </select>
+
+  <label>Select Subject:</label>
+  <select id="btechSubject">
+    <option value="">Select Subject</option>
+  </select>
+
+  <button type="button" onclick="loadBTechLesson()">📖 Open Study Notes</button>
+  <div id="btechNotes" style="white-space:pre-wrap;margin-top:15px;padding:15px;border-radius:12px;background:#f1f5f9;color:#172033">Select branch, semester and subject.</div>
+  <div id="btechQuiz" style="margin-top:15px"></div>
+  <div id="btechResult" style="margin-top:12px;font-weight:bold"></div>
+
+  <hr>
+  <p>Course information: Independent educational learning resource. This is not an accredited engineering degree.</p>
+</div>
+
+<div class="card" id="mpc-academy">
+  <h2>📚 MR AI Telangana Intermediate MPC Academy</h2>
+  <p>Intermediate 1st Year and 2nd Year – English + తెలుగు.</p>
+
+  <label>Select Year:</label>
+  <select id="mpcYear" onchange="loadMPCSubjects()">
+    <option value="">Select Year</option>
+  </select>
+
+  <label>Select Subject:</label>
+  <select id="mpcSubject" onchange="loadMPCChapters()">
+    <option value="">Select Subject</option>
+  </select>
+
+  <label>Select Chapter:</label>
+  <select id="mpcChapter">
+    <option value="">Select Chapter</option>
+  </select>
+
+  <button type="button" onclick="loadMPCLesson()">📖 Open Chapter Notes</button>
+  <div id="mpcNotes" style="white-space:pre-wrap;margin-top:15px;padding:15px;border-radius:12px;background:#f1f5f9;color:#172033">Select year, subject and chapter.</div>
+  <div id="mpcQuiz" style="margin-top:15px"></div>
+  <div id="mpcResult" style="margin-top:12px;font-weight:bold"></div>
+
+  <hr>
+  <p>Note: Independent learning outline. Verify chapter coverage with the current Telangana Intermediate Board syllabus.</p>
 </div>
 
 <div class="card" id="ar-connect">
@@ -3353,6 +3412,8 @@ function clearMRCode() {
 <script src="mba-semester3.js"></script>
 <script src="mba-semester4.js?v=2"></script>
 <script src="lawyer-academy.js?v=4"></script>
+<script src="btech-academy.js?v=1"></script>
+<script src="mpc-academy.js?v=1"></script>
 </body>
 </html>
 
