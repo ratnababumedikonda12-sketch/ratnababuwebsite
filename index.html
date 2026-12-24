@@ -819,6 +819,11 @@ body.rw-locked > #mrAuthPanel {
 <a href="#mpc-academy">📚 MPC Academy</a>
 <a href="https://ar-connect.onrende
 r.com/meeting.html" target="_blank" rel="noopener noreferrer">📹 AR Connect</a>
+
+<a href="#mr-ai">🤖 MR AI</a>
+<a href="#mr-coding-studio">💻 Coding Studio</a>
+
+
 </nav>
 
 
@@ -3149,34 +3154,70 @@ if (document.readyState === "loading") {
 <script src="mr-auth.js"></script>
 
 <script>
-// RW SECTION BUTTON TOGGLE V2
+// RW SINGLE SECTION NAVIGATION V3
 (function () {
-    const ids = ["clock", "wallet", "calculator", "history"];
+    const sectionIds = [
+        "home",
+        "ar-connect",
+        "mr-ai",
+        "mr-coding-studio",
+        "clock",
+        "wallet",
+        "calculator",
+        "contact",
+        "history",
+        "mba-academy",
+        "lawyer-academy",
+        "btech-academy",
+        "mpc-academy"
+    ];
 
-    document.querySelectorAll(
-        'nav a[href="#clock"], nav a[href="#wallet"], nav a[href="#calculator"], nav a[href="#history"]'
-    ).forEach(function (link) {
-        link.addEventListener("click", function (event) {
-            event.preventDefault();
+    function showSection(id) {
+        if (!sectionIds.includes(id)) return;
 
-            const targetId = link.getAttribute("href").slice(1);
-            const target = document.getElementById(targetId);
-            if (!target) return;
-
-            const wasVisible = !target.hidden;
-
-            ids.forEach(function (id) {
-                const section = document.getElementById(id);
-                if (section) section.hidden = true;
-            });
-
-            if (!wasVisible) {
-                target.hidden = false;
-                target.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
+        sectionIds.forEach(function (sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.hidden = sectionId !== id;
             }
+        });
+
+        const target = document.getElementById(id);
+        if (target) {
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    }
+
+    function initializeSections() {
+        sectionIds.forEach(function (id) {
+            const section = document.getElementById(id);
+            if (section) section.setAttribute("hidden", "");
+        });
+
+        const home = document.getElementById("home");
+        if (home) home.removeAttribute("hidden");
+
+        if (window.location.hash) {
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initializeSections);
+    } else {
+        initializeSections();
+    }
+
+    document.querySelectorAll('nav a[href^="#"]').forEach(function (link) {
+        link.addEventListener("click", function (event) {
+            const id = link.getAttribute("href").substring(1);
+            if (!sectionIds.includes(id)) return;
+
+            event.preventDefault();
+            showSection(id);
         });
     });
 })();
